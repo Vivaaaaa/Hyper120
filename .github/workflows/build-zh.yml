@@ -24,8 +24,11 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: List generated APKs
+        run: find . -name "*.apk"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Hyper120-ZH-Debug
-          path: app/build/outputs/apk/**/*.apk
+          path: '**/*.apk'
