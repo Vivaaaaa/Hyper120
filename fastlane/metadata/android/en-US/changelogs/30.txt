@@ -1,0 +1,4 @@
+- Japanese translation
+- A Free Fire button on Home, with what you can do about 60 FPS
+- Other brands: a request that fails is sent again, and reports say why
+- Reports use the phone's model, never the name you gave it

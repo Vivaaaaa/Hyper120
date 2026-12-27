@@ -6,12 +6,14 @@
   "title": {
    "en": "Hyper120 app info",
    "es": "Info de Hyper120",
-   "in": "Info aplikasi Hyper120"
+   "in": "Info aplikasi Hyper120",
+   "ja": "Hyper120のアプリ情報"
   },
   "desc": {
    "en": "Autostart and Battery saver → No restrictions",
    "es": "Inicio automático y Ahorro → Sin restricciones",
-   "in": "Mulai otomatis dan Penghemat → Tanpa batasan"
+   "in": "Mulai otomatis dan Penghemat → Tanpa batasan",
+   "ja": "自動起動、バッテリーセーバー → 制限なし"
   },
   "targets": [
    {
@@ -29,12 +31,14 @@
   "title": {
    "en": "Battery optimization list",
    "es": "Lista de optimización de batería",
-   "in": "Daftar optimasi baterai"
+   "in": "Daftar optimasi baterai",
+   "ja": "バッテリーの最適化リスト"
   },
   "desc": {
    "en": "AOSP Doze whitelist, skips the HyperOS battery menu",
    "es": "Lista blanca Doze de AOSP",
-   "in": "Daftar putih Doze AOSP"
+   "in": "Daftar putih Doze AOSP",
+   "ja": "AOSPのDozeホワイトリスト。HyperOSのバッテリーメニューを経由しません"
   },
   "targets": [
    {
@@ -51,12 +55,14 @@
   "title": {
    "en": "Autostart manager",
    "es": "Gestor de inicio automático",
-   "in": "Pengelola mulai otomatis"
+   "in": "Pengelola mulai otomatis",
+   "ja": "自動起動の管理"
   },
   "desc": {
    "en": "Turn Autostart on for Hyper120 and background apps",
    "es": "Activa el inicio automático de Hyper120",
-   "in": "Aktifkan mulai otomatis Hyper120"
+   "in": "Aktifkan mulai otomatis Hyper120",
+   "ja": "Hyper120やバックグラウンドアプリの自動起動をオンにします"
   },
   "targets": [
    {
@@ -74,12 +80,14 @@
   "title": {
    "en": "Battery saver per app (PowerKeeper)",
    "es": "Ahorro por app (PowerKeeper)",
-   "in": "Penghemat per aplikasi (PowerKeeper)"
+   "in": "Penghemat per aplikasi (PowerKeeper)",
+   "ja": "アプリごとのバッテリーセーバー (PowerKeeper)"
   },
   "desc": {
    "en": "Set No restrictions per app without App info",
    "es": "Sin restricciones por app",
-   "in": "Tanpa batasan per aplikasi"
+   "in": "Tanpa batasan per aplikasi",
+   "ja": "アプリ情報を開かずに、アプリごとに「制限なし」を設定します"
   },
   "targets": [
    {
@@ -101,12 +109,14 @@
   "title": {
    "en": "Game Turbo",
    "es": "Game Turbo",
-   "in": "Game Turbo"
+   "in": "Game Turbo",
+   "ja": "ゲームターボ"
   },
   "desc": {
    "en": "Balanced → Performance, GPU settings, its own FPS overlay",
    "es": "Equilibrado → Rendimiento, ajustes de GPU",
-   "in": "Seimbang → Performa, pengaturan GPU"
+   "in": "Seimbang → Performa, pengaturan GPU",
+   "ja": "バランス → パフォーマンス、GPU設定、独自のFPS表示"
   },
   "targets": [
    {
@@ -131,12 +141,14 @@
   "title": {
    "en": "Refresh rate",
    "es": "Frecuencia de actualización",
-   "in": "Kecepatan refresh"
+   "in": "Kecepatan refresh",
+   "ja": "リフレッシュレート"
   },
   "desc": {
    "en": "HyperOS screen refresh page (set 120/144 Hz here)",
    "es": "Página de Hz de HyperOS (pon 120/144 Hz)",
-   "in": "Halaman refresh HyperOS (atur 120/144 Hz)"
+   "in": "Halaman refresh HyperOS (atur 120/144 Hz)",
+   "ja": "HyperOSのリフレッシュレート設定（120/144 Hzはここで設定）"
   },
   "targets": [
    {
@@ -164,12 +176,14 @@
   "title": {
    "en": "Developer options",
    "es": "Opciones de desarrollador",
-   "in": "Opsi pengembang"
+   "in": "Opsi pengembang",
+   "ja": "開発者向けオプション"
   },
   "desc": {
    "en": "Wireless debugging (for Shizuku), Show refresh rate",
    "es": "Depuración inalámbrica (para Shizuku)",
-   "in": "Debug nirkabel (untuk Shizuku)"
+   "in": "Debug nirkabel (untuk Shizuku)",
+   "ja": "ワイヤレスデバッグ（Shizuku用）、リフレッシュレートの表示"
   },
   "targets": [
    {
@@ -186,12 +200,14 @@
   "title": {
    "en": "Running services",
    "es": "Servicios en ejecución",
-   "in": "Layanan berjalan"
+   "in": "Layanan berjalan",
+   "ja": "実行中のサービス"
   },
   "desc": {
    "en": "Live RAM per process (hidden on HyperOS)",
    "es": "RAM en vivo por proceso",
-   "in": "RAM langsung per proses"
+   "in": "RAM langsung per proses",
+   "ja": "プロセスごとの現在のRAM使用量（HyperOSでは非表示）"
   },
   "targets": [
    {
@@ -214,12 +230,14 @@
   "title": {
    "en": "Performance & battery modes",
    "es": "Modos de rendimiento y batería",
-   "in": "Mode performa & baterai"
+   "in": "Mode performa & baterai",
+   "ja": "パフォーマンスとバッテリーのモード"
   },
   "desc": {
    "en": "Performance / Balanced / Battery saver",
    "es": "Rendimiento / Equilibrado / Ahorro",
-   "in": "Performa / Seimbang / Hemat"
+   "in": "Performa / Seimbang / Hemat",
+   "ja": "パフォーマンス / バランス / バッテリーセーバー"
   },
   "targets": [
    {
@@ -240,12 +258,14 @@
   "title": {
    "en": "Extra dim",
    "es": "Atenuación extra",
-   "in": "Ekstra redup"
+   "in": "Ekstra redup",
+   "ja": "さらに輝度を下げる"
   },
   "desc": {
    "en": "Go below the minimum brightness (less heat)",
    "es": "Más oscuro que el mínimo (menos calor)",
-   "in": "Lebih redup dari minimum (lebih dingin)"
+   "in": "Lebih redup dari minimum (lebih dingin)",
+   "ja": "最低輝度よりも暗くします（発熱も減少）"
   },
   "targets": [
    {
@@ -269,12 +289,14 @@
   "title": {
    "en": "Colour & screen enhancements",
    "es": "Color y mejoras de pantalla",
-   "in": "Warna & peningkatan layar"
+   "in": "Warna & peningkatan layar",
+   "ja": "色と画面の補正"
   },
   "desc": {
    "en": "Reading mode, AI HDR, MEMC, anti-flicker where supported",
    "es": "Modo lectura, AI HDR, MEMC, antiparpadeo",
-   "in": "Mode baca, AI HDR, MEMC, anti-kedip"
+   "in": "Mode baca, AI HDR, MEMC, anti-kedip",
+   "ja": "読書モード、AI HDR、MEMC、ちらつき防止（対応機種のみ）"
   },
   "targets": [
    {
@@ -300,12 +322,14 @@
   "title": {
    "en": "Phone info / radio testing",
    "es": "Información del teléfono / radio",
-   "in": "Info ponsel / uji radio"
+   "in": "Info ponsel / uji radio",
+   "ja": "端末情報 / 無線テスト"
   },
   "desc": {
    "en": "Force NR/LTE only, signal dBm, VoLTE/VoNR (*#*#4636#*#*)",
    "es": "Forzar solo 5G/LTE, señal dBm",
-   "in": "Paksa NR/LTE saja, sinyal dBm"
+   "in": "Paksa NR/LTE saja, sinyal dBm",
+   "ja": "NR/LTE固定、電波強度dBm、VoLTE/VoNR (*#*#4636#*#*)"
   },
   "targets": [
    {
@@ -330,12 +354,14 @@
   "title": {
    "en": "Private DNS",
    "es": "DNS privado",
-   "in": "DNS pribadi"
+   "in": "DNS pribadi",
+   "ja": "プライベートDNS"
   },
   "desc": {
    "en": "e.g. dns.adguard-dns.com to block ads",
    "es": "p. ej. dns.adguard-dns.com contra anuncios",
-   "in": "mis. dns.adguard-dns.com untuk blokir iklan"
+   "in": "mis. dns.adguard-dns.com untuk blokir iklan",
+   "ja": "例：dns.adguard-dns.comで広告をブロック"
   },
   "targets": [
    {
@@ -356,12 +382,14 @@
   "title": {
    "en": "Wi-Fi calling",
    "es": "Llamadas por Wi-Fi",
-   "in": "Panggilan Wi-Fi"
+   "in": "Panggilan Wi-Fi",
+   "ja": "Wi-Fi通話"
   },
   "desc": {
    "en": "VoWiFi settings (carrier dependent)",
    "es": "Ajustes VoWiFi (según operador)",
-   "in": "Pengaturan VoWiFi (tergantung operator)"
+   "in": "Pengaturan VoWiFi (tergantung operator)",
+   "ja": "VoWiFiの設定（通信事業者によります）"
   },
   "targets": [
    {
@@ -378,12 +406,14 @@
   "title": {
    "en": "VoLTE carrier check code",
    "es": "Código de verificación VoLTE",
-   "in": "Kode cek VoLTE operator"
+   "in": "Kode cek VoLTE operator",
+   "ja": "VoLTEキャリアチェックのコード"
   },
   "desc": {
    "en": "Opens the dialer with *#*#86583#*#*",
    "es": "Abre el marcador con *#*#86583#*#*",
-   "in": "Membuka dialer dengan *#*#86583#*#*"
+   "in": "Membuka dialer dengan *#*#86583#*#*",
+   "ja": "電話アプリを*#*#86583#*#*で開きます"
   },
   "targets": [
    {
@@ -400,12 +430,14 @@
   "title": {
    "en": "VoWiFi carrier check code",
    "es": "Código de verificación VoWiFi",
-   "in": "Kode cek VoWiFi operator"
+   "in": "Kode cek VoWiFi operator",
+   "ja": "VoWiFiキャリアチェックのコード"
   },
   "desc": {
    "en": "Opens the dialer with *#*#869434#*#*",
    "es": "Abre el marcador con *#*#869434#*#*",
-   "in": "Membuka dialer dengan *#*#869434#*#*"
+   "in": "Membuka dialer dengan *#*#869434#*#*",
+   "ja": "電話アプリを*#*#869434#*#*で開きます"
   },
   "targets": [
    {
@@ -422,12 +454,14 @@
   "title": {
    "en": "5G SA carrier check code",
    "es": "Código de verificación 5G SA",
-   "in": "Kode cek 5G SA operator"
+   "in": "Kode cek 5G SA operator",
+   "ja": "5G SAキャリアチェックのコード"
   },
   "desc": {
    "en": "Opens the dialer with *#*#726633#*#* (varies by ROM)",
    "es": "Abre el marcador con *#*#726633#*#*",
-   "in": "Membuka dialer dengan *#*#726633#*#*"
+   "in": "Membuka dialer dengan *#*#726633#*#*",
+   "ja": "電話アプリを*#*#726633#*#*で開きます（ROMにより異なります）"
   },
   "targets": [
    {
@@ -444,12 +478,14 @@
   "title": {
    "en": "APN",
    "es": "APN",
-   "in": "APN"
+   "in": "APN",
+   "ja": "APN"
   },
   "desc": {
    "en": "Access point names",
    "es": "Nombres de puntos de acceso",
-   "in": "Nama titik akses"
+   "in": "Nama titik akses",
+   "ja": "アクセスポイント名"
   },
   "targets": [
    {
@@ -466,12 +502,14 @@
   "title": {
    "en": "Mobile network",
    "es": "Red móvil",
-   "in": "Jaringan seluler"
+   "in": "Jaringan seluler",
+   "ja": "モバイルネットワーク"
   },
   "desc": {
    "en": "Data roaming and network mode",
    "es": "Itinerancia y modo de red",
-   "in": "Roaming data dan mode jaringan"
+   "in": "Roaming data dan mode jaringan",
+   "ja": "データローミングとネットワークモード"
   },
   "targets": [
    {
@@ -491,12 +529,14 @@
   "title": {
    "en": "VPN",
    "es": "VPN",
-   "in": "VPN"
+   "in": "VPN",
+   "ja": "VPN"
   },
   "desc": {
    "en": "VPN profiles",
    "es": "Perfiles VPN",
-   "in": "Profil VPN"
+   "in": "Profil VPN",
+   "ja": "VPNプロファイル"
   },
   "targets": [
    {
@@ -513,12 +553,14 @@
   "title": {
    "en": "Wi-Fi",
    "es": "Wi-Fi",
-   "in": "Wi-Fi"
+   "in": "Wi-Fi",
+   "ja": "Wi-Fi"
   },
   "desc": {
    "en": "Wi-Fi networks and advanced options",
    "es": "Redes Wi-Fi y opciones avanzadas",
-   "in": "Jaringan Wi-Fi dan opsi lanjutan"
+   "in": "Jaringan Wi-Fi dan opsi lanjutan",
+   "ja": "Wi-Fiネットワークと詳細設定"
   },
   "targets": [
    {
@@ -538,12 +580,14 @@
   "title": {
    "en": "WLAN test code",
    "es": "Código de prueba WLAN",
-   "in": "Kode uji WLAN"
+   "in": "Kode uji WLAN",
+   "ja": "WLANテストのコード"
   },
   "desc": {
    "en": "Opens the dialer with *#*#232339#*#*",
    "es": "Abre el marcador con *#*#232339#*#*",
-   "in": "Membuka dialer dengan *#*#232339#*#*"
+   "in": "Membuka dialer dengan *#*#232339#*#*",
+   "ja": "電話アプリを*#*#232339#*#*で開きます"
   },
   "targets": [
    {
@@ -560,12 +604,14 @@
   "title": {
    "en": "Bluetooth",
    "es": "Bluetooth",
-   "in": "Bluetooth"
+   "in": "Bluetooth",
+   "ja": "Bluetooth"
   },
   "desc": {
    "en": "Devices and audio codecs",
    "es": "Dispositivos y códecs de audio",
-   "in": "Perangkat dan codec audio"
+   "in": "Perangkat dan codec audio",
+   "ja": "デバイスとオーディオコーデック"
   },
   "targets": [
    {
@@ -582,12 +628,14 @@
   "title": {
    "en": "Cast",
    "es": "Transmitir",
-   "in": "Transmisi"
+   "in": "Transmisi",
+   "ja": "キャスト"
   },
   "desc": {
    "en": "Cast screen",
    "es": "Transmitir pantalla",
-   "in": "Transmisi layar"
+   "in": "Transmisi layar",
+   "ja": "画面をキャストします"
   },
   "targets": [
    {
@@ -604,12 +652,14 @@
   "title": {
    "en": "Notification history",
    "es": "Historial de notificaciones",
-   "in": "Riwayat notifikasi"
+   "in": "Riwayat notifikasi",
+   "ja": "通知履歴"
   },
   "desc": {
    "en": "See dismissed notifications and who sent them",
    "es": "Ver notificaciones descartadas",
-   "in": "Lihat notifikasi yang ditutup"
+   "in": "Lihat notifikasi yang ditutup",
+   "ja": "消した通知と送信元のアプリを確認できます"
   },
   "targets": [
    {
@@ -630,12 +680,14 @@
   "title": {
    "en": "Manage all apps (AOSP)",
    "es": "Administrar todas las apps (AOSP)",
-   "in": "Kelola semua aplikasi (AOSP)"
+   "in": "Kelola semua aplikasi (AOSP)",
+   "ja": "すべてのアプリを管理 (AOSP)"
   },
   "desc": {
    "en": "Shows the Disable button HyperOS hides for some apps",
    "es": "Muestra el botón Desactivar oculto",
-   "in": "Menampilkan tombol Nonaktifkan yang disembunyikan"
+   "in": "Menampilkan tombol Nonaktifkan yang disembunyikan",
+   "ja": "一部のアプリでHyperOSが隠している「無効にする」ボタンを表示します"
   },
   "targets": [
    {
@@ -656,12 +708,14 @@
   "title": {
    "en": "Default apps",
    "es": "Apps predeterminadas",
-   "in": "Aplikasi default"
+   "in": "Aplikasi default",
+   "ja": "デフォルトのアプリ"
   },
   "desc": {
    "en": "Launcher, browser, phone, SMS, assistant",
    "es": "Launcher, navegador, teléfono, SMS",
-   "in": "Peluncur, browser, telepon, SMS"
+   "in": "Peluncur, browser, telepon, SMS",
+   "ja": "ランチャー、ブラウザ、電話、SMS、アシスタント"
   },
   "targets": [
    {
@@ -678,12 +732,14 @@
   "title": {
    "en": "Authorization & revocation",
    "es": "Autorización y revocación",
-   "in": "Otorisasi & pencabutan"
+   "in": "Otorisasi & pencabutan",
+   "ja": "認証と取り消し"
   },
   "desc": {
    "en": "Revoke msa and System Daemon to stop system ads",
    "es": "Revoca msa y System Daemon para quitar anuncios",
-   "in": "Cabut msa dan System Daemon untuk hentikan iklan"
+   "in": "Cabut msa dan System Daemon untuk hentikan iklan",
+   "ja": "msaとSystem Daemonを取り消してシステム広告を止めます"
   },
   "targets": [
    {
@@ -708,12 +764,14 @@
   "title": {
    "en": "Display over other apps",
    "es": "Mostrar sobre otras apps",
-   "in": "Tampil di atas aplikasi lain"
+   "in": "Tampil di atas aplikasi lain",
+   "ja": "他のアプリの上に重ねて表示"
   },
   "desc": {
    "en": "Needed for the live FPS overlay",
    "es": "Necesario para la superposición de FPS",
-   "in": "Diperlukan untuk overlay FPS"
+   "in": "Diperlukan untuk overlay FPS",
+   "ja": "FPSオーバーレイに必要です"
   },
   "targets": [
    {
@@ -731,12 +789,14 @@
   "title": {
    "en": "Usage access",
    "es": "Acceso a datos de uso",
-   "in": "Akses penggunaan"
+   "in": "Akses penggunaan",
+   "ja": "使用状況へのアクセス"
   },
   "desc": {
    "en": "Usage stats permissions",
    "es": "Permisos de estadísticas de uso",
-   "in": "Izin statistik penggunaan"
+   "in": "Izin statistik penggunaan",
+   "ja": "使用状況データの権限"
   },
   "targets": [
    {
@@ -753,12 +813,14 @@
   "title": {
    "en": "Modify system settings",
    "es": "Modificar ajustes del sistema",
-   "in": "Ubah pengaturan sistem"
+   "in": "Ubah pengaturan sistem",
+   "ja": "システム設定の変更"
   },
   "desc": {
    "en": "Apps allowed to change system settings",
    "es": "Apps que pueden cambiar ajustes",
-   "in": "Aplikasi yang boleh mengubah pengaturan"
+   "in": "Aplikasi yang boleh mengubah pengaturan",
+   "ja": "システム設定の変更を許可するアプリ"
   },
   "targets": [
    {
@@ -775,12 +837,14 @@
   "title": {
    "en": "Install unknown apps",
    "es": "Instalar apps desconocidas",
-   "in": "Instal aplikasi tak dikenal"
+   "in": "Instal aplikasi tak dikenal",
+   "ja": "不明なアプリのインストール"
   },
   "desc": {
    "en": "Which apps may install APKs",
    "es": "Qué apps pueden instalar APK",
-   "in": "Aplikasi yang boleh memasang APK"
+   "in": "Aplikasi yang boleh memasang APK",
+   "ja": "APKのインストールを許可するアプリ"
   },
   "targets": [
    {
@@ -797,12 +861,14 @@
   "title": {
    "en": "Do Not Disturb access",
    "es": "Acceso a No molestar",
-   "in": "Akses Jangan Ganggu"
+   "in": "Akses Jangan Ganggu",
+   "ja": "サイレントモードへのアクセス"
   },
   "desc": {
    "en": "Apps that can change Do Not Disturb",
    "es": "Apps que pueden cambiar No molestar",
-   "in": "Aplikasi yang bisa mengubah Jangan Ganggu"
+   "in": "Aplikasi yang bisa mengubah Jangan Ganggu",
+   "ja": "サイレントモードを変更できるアプリ"
   },
   "targets": [
    {
@@ -819,12 +885,14 @@
   "title": {
    "en": "Notification access",
    "es": "Acceso a notificaciones",
-   "in": "Akses notifikasi"
+   "in": "Akses notifikasi",
+   "ja": "通知へのアクセス"
   },
   "desc": {
    "en": "Apps that read your notifications",
    "es": "Apps que leen tus notificaciones",
-   "in": "Aplikasi yang membaca notifikasi"
+   "in": "Aplikasi yang membaca notifikasi",
+   "ja": "通知を読み取れるアプリ"
   },
   "targets": [
    {
@@ -841,12 +909,14 @@
   "title": {
    "en": "Hyper120 other permissions",
    "es": "Otros permisos de Hyper120",
-   "in": "Izin lain Hyper120"
+   "in": "Izin lain Hyper120",
+   "ja": "Hyper120のその他の権限"
   },
   "desc": {
    "en": "Home screen shortcuts, pop-ups in background",
    "es": "Accesos directos, ventanas en segundo plano",
-   "in": "Pintasan layar utama, pop-up di latar"
+   "in": "Pintasan layar utama, pop-up di latar",
+   "ja": "ホーム画面のショートカット、バックグラウンドでのポップアップ"
   },
   "targets": [
    {
@@ -869,12 +939,14 @@
   "title": {
    "en": "Dual apps",
    "es": "Apps duales",
-   "in": "Aplikasi ganda"
+   "in": "Aplikasi ganda",
+   "ja": "デュアルアプリ"
   },
   "desc": {
    "en": "Clone messaging apps",
    "es": "Clonar apps de mensajería",
-   "in": "Kloning aplikasi pesan"
+   "in": "Kloning aplikasi pesan",
+   "ja": "メッセージアプリを複製します"
   },
   "targets": [
    {
@@ -892,12 +964,14 @@
   "title": {
    "en": "Second space",
    "es": "Segundo espacio",
-   "in": "Ruang kedua"
+   "in": "Ruang kedua",
+   "ja": "セカンドスペース"
   },
   "desc": {
    "en": "Separate profile on the same phone",
    "es": "Perfil separado en el mismo teléfono",
-   "in": "Profil terpisah di ponsel yang sama"
+   "in": "Profil terpisah di ponsel yang sama",
+   "ja": "1台の端末に別のプロファイルを作成します"
   },
   "targets": [
    {
@@ -915,12 +989,14 @@
   "title": {
    "en": "App lock",
    "es": "Bloqueo de apps",
-   "in": "Kunci aplikasi"
+   "in": "Kunci aplikasi",
+   "ja": "アプリロック"
   },
   "desc": {
    "en": "Lock apps with fingerprint or PIN",
    "es": "Bloquea apps con huella o PIN",
-   "in": "Kunci aplikasi dengan sidik jari atau PIN"
+   "in": "Kunci aplikasi dengan sidik jari atau PIN",
+   "ja": "指紋またはPINでアプリをロックします"
   },
   "targets": [
    {
@@ -938,12 +1014,14 @@
   "title": {
    "en": "System UI tuner",
    "es": "Sintonizador de System UI",
-   "in": "Penyetel System UI"
+   "in": "Penyetel System UI",
+   "ja": "システムUI調整ツール"
   },
   "desc": {
    "en": "Hide status bar icons where supported",
    "es": "Oculta iconos de la barra de estado",
-   "in": "Sembunyikan ikon bilah status"
+   "in": "Sembunyikan ikon bilah status",
+   "ja": "ステータスバーのアイコンを隠します（対応機種のみ）"
   },
   "targets": [
    {
@@ -965,12 +1043,14 @@
   "title": {
    "en": "Memory extension",
    "es": "Extensión de memoria",
-   "in": "Ekstensi memori"
+   "in": "Ekstensi memori",
+   "ja": "メモリ拡張"
   },
   "desc": {
    "en": "Turn virtual RAM off (less stutter for some games)",
    "es": "Desactiva la RAM virtual",
-   "in": "Matikan RAM virtual"
+   "in": "Matikan RAM virtual",
+   "ja": "仮想RAMをオフにします（一部のゲームでカクつきが減少）"
   },
   "targets": [
    {
@@ -992,12 +1072,14 @@
   "title": {
    "en": "Privacy",
    "es": "Privacidad",
-   "in": "Privasi"
+   "in": "Privasi",
+   "ja": "プライバシー"
   },
   "desc": {
    "en": "Permission manager and privacy dashboard",
    "es": "Gestor de permisos y privacidad",
-   "in": "Pengelola izin dan privasi"
+   "in": "Pengelola izin dan privasi",
+   "ja": "権限マネージャーとプライバシーダッシュボード"
   },
   "targets": [
    {
@@ -1014,12 +1096,14 @@
   "title": {
    "en": "Advertising ID",
    "es": "ID de publicidad",
-   "in": "ID iklan"
+   "in": "ID iklan",
+   "ja": "広告ID"
   },
   "desc": {
    "en": "Delete the Google advertising ID",
    "es": "Borra el ID de publicidad de Google",
-   "in": "Hapus ID iklan Google"
+   "in": "Hapus ID iklan Google",
+   "ja": "Googleの広告IDを削除します"
   },
   "targets": [
    {
@@ -1036,12 +1120,14 @@
   "title": {
    "en": "Bubbles",
    "es": "Burbujas",
-   "in": "Gelembung"
+   "in": "Gelembung",
+   "ja": "バブル"
   },
   "desc": {
    "en": "Turn chat bubbles off",
    "es": "Desactiva las burbujas de chat",
-   "in": "Matikan gelembung chat"
+   "in": "Matikan gelembung chat",
+   "ja": "チャットのバブルをオフにします"
   },
   "targets": [
    {
@@ -1061,12 +1147,14 @@
   "title": {
    "en": "CIT hardware test",
    "es": "Prueba de hardware CIT",
-   "in": "Uji perangkat keras CIT"
+   "in": "Uji perangkat keras CIT",
+   "ja": "CITハードウェアテスト"
   },
   "desc": {
    "en": "Touch, display, sensors, speakers, cameras (*#*#6484#*#*)",
    "es": "Táctil, pantalla, sensores, altavoces",
-   "in": "Sentuh, layar, sensor, speaker"
+   "in": "Sentuh, layar, sensor, speaker",
+   "ja": "タッチ、画面、センサー、スピーカー、カメラ (*#*#6484#*#*)"
   },
   "targets": [
    {
@@ -1091,12 +1179,14 @@
   "title": {
    "en": "Battery & charging info code",
    "es": "Código de info de batería",
-   "in": "Kode info baterai"
+   "in": "Kode info baterai",
+   "ja": "バッテリーと充電情報のコード"
   },
   "desc": {
    "en": "*#*#6485#*#*: MF_02 cycles, MF_05 capacity, MB_06 health",
    "es": "*#*#6485#*#*: ciclos, capacidad, salud",
-   "in": "*#*#6485#*#*: siklus, kapasitas, kesehatan"
+   "in": "*#*#6485#*#*: siklus, kapasitas, kesehatan",
+   "ja": "*#*#6485#*#*：MF_02 充電回数、MF_05 容量、MB_06 劣化状態"
   },
   "targets": [
    {
@@ -1113,12 +1203,14 @@
   "title": {
    "en": "Bug report code",
    "es": "Código de informe de errores",
-   "in": "Kode laporan bug"
+   "in": "Kode laporan bug",
+   "ja": "バグレポートのコード"
   },
   "desc": {
    "en": "*#*#284#*#* makes a full Xiaomi log ZIP",
    "es": "*#*#284#*#* crea un ZIP de registros",
-   "in": "*#*#284#*#* membuat ZIP log lengkap"
+   "in": "*#*#284#*#* membuat ZIP log lengkap",
+   "ja": "*#*#284#*#*でXiaomiの完全なログZIPを作成します"
   },
   "targets": [
    {
@@ -1135,12 +1227,14 @@
   "title": {
    "en": "MEMC",
    "es": "MEMC",
-   "in": "MEMC"
+   "in": "MEMC",
+   "ja": "MEMC"
   },
   "desc": {
    "en": "Motion smoothing for video",
    "es": "Suavizado de movimiento en vídeo",
-   "in": "Penghalusan gerak video"
+   "in": "Penghalusan gerak video",
+   "ja": "動画の動きをなめらかにします"
   },
   "targets": [
    {
@@ -1158,12 +1252,14 @@
   "title": {
    "en": "AI image engine",
    "es": "Motor de imagen IA",
-   "in": "Mesin gambar AI"
+   "in": "Mesin gambar AI",
+   "ja": "AI画像エンジン"
   },
   "desc": {
    "en": "AI picture enhancement",
    "es": "Mejora de imagen con IA",
-   "in": "Peningkatan gambar AI"
+   "in": "Peningkatan gambar AI",
+   "ja": "AIによる画質補正"
   },
   "targets": [
    {
@@ -1181,12 +1277,14 @@
   "title": {
    "en": "Super Resolution",
    "es": "Superresolución",
-   "in": "Super Resolusi"
+   "in": "Super Resolusi",
+   "ja": "超解像"
   },
   "desc": {
    "en": "Upscale low-res video",
    "es": "Escala vídeo de baja resolución",
-   "in": "Tingkatkan video resolusi rendah"
+   "in": "Tingkatkan video resolusi rendah",
+   "ja": "低解像度の動画を高精細化します"
   },
   "targets": [
    {
@@ -1204,12 +1302,14 @@
   "title": {
    "en": "SDR to HDR",
    "es": "SDR a HDR",
-   "in": "SDR ke HDR"
+   "in": "SDR ke HDR",
+   "ja": "SDRからHDRへの変換"
   },
   "desc": {
    "en": "HDR look for SDR video",
    "es": "Aspecto HDR para vídeo SDR",
-   "in": "Tampilan HDR untuk video SDR"
+   "in": "Tampilan HDR untuk video SDR",
+   "ja": "SDR動画をHDR風に表示します"
   },
   "targets": [
    {
@@ -1227,12 +1327,14 @@
   "title": {
    "en": "Anti-flicker",
    "es": "Antiparpadeo",
-   "in": "Anti-kedip"
+   "in": "Anti-kedip",
+   "ja": "ちらつき防止"
   },
   "desc": {
    "en": "DC dimming at low brightness",
    "es": "Atenuación DC con brillo bajo",
-   "in": "Peredupan DC saat redup"
+   "in": "Peredupan DC saat redup",
+   "ja": "低輝度時のDC調光"
   },
   "targets": [
    {
@@ -1250,12 +1352,14 @@
   "title": {
    "en": "Screen resolution",
    "es": "Resolución de pantalla",
-   "in": "Resolusi layar"
+   "in": "Resolusi layar",
+   "ja": "画面解像度"
   },
   "desc": {
    "en": "WQHD+ / FHD+",
    "es": "WQHD+ / FHD+",
-   "in": "WQHD+ / FHD+"
+   "in": "WQHD+ / FHD+",
+   "ja": "WQHD+ / FHD+"
   },
   "targets": [
    {
@@ -1273,12 +1377,14 @@
   "title": {
    "en": "Battery info",
    "es": "Información de batería",
-   "in": "Info baterai"
+   "in": "Info baterai",
+   "ja": "バッテリー情報"
   },
   "desc": {
    "en": "Hidden battery details",
    "es": "Detalles ocultos de la batería",
-   "in": "Detail baterai tersembunyi"
+   "in": "Detail baterai tersembunyi",
+   "ja": "隠されたバッテリーの詳細情報"
   },
   "targets": [
    {
@@ -1296,12 +1402,14 @@
   "title": {
    "en": "Charging features",
    "es": "Funciones de carga",
-   "in": "Fitur pengisian"
+   "in": "Fitur pengisian",
+   "ja": "充電機能"
   },
   "desc": {
    "en": "Boost / optimized charging",
    "es": "Carga rápida / optimizada",
-   "in": "Pengisian cepat / optimal"
+   "in": "Pengisian cepat / optimal",
+   "ja": "ブースト充電 / 最適化充電"
   },
   "targets": [
    {
@@ -1319,12 +1427,14 @@
   "title": {
    "en": "Game Turbo performance",
    "es": "Rendimiento de Game Turbo",
-   "in": "Performa Game Turbo"
+   "in": "Performa Game Turbo",
+   "ja": "ゲームターボのパフォーマンス"
   },
   "desc": {
    "en": "Per-game performance tab",
    "es": "Pestaña de rendimiento por juego",
-   "in": "Tab performa per game"
+   "in": "Tab performa per game",
+   "ja": "ゲームごとのパフォーマンスタブ"
   },
   "targets": [
    {
@@ -1342,12 +1452,14 @@
   "title": {
    "en": "Floating notifications",
    "es": "Notificaciones flotantes",
-   "in": "Notifikasi mengambang"
+   "in": "Notifikasi mengambang",
+   "ja": "フローティング通知"
   },
   "desc": {
    "en": "Which apps pop up",
    "es": "Qué apps aparecen arriba",
-   "in": "Aplikasi yang muncul di atas"
+   "in": "Aplikasi yang muncul di atas",
+   "ja": "ポップアップ表示するアプリ"
   },
   "targets": [
    {
@@ -1365,12 +1477,14 @@
   "title": {
    "en": "Focus notifications",
    "es": "Notificaciones de enfoque",
-   "in": "Notifikasi fokus"
+   "in": "Notifikasi fokus",
+   "ja": "フォーカス通知"
   },
   "desc": {
    "en": "Live activity-style cards",
    "es": "Tarjetas tipo actividad en vivo",
-   "in": "Kartu bergaya aktivitas live"
+   "in": "Kartu bergaya aktivitas live",
+   "ja": "ライブアクティビティ風のカード"
   },
   "targets": [
    {
@@ -1388,12 +1502,14 @@
   "title": {
    "en": "Lock screen notifications",
    "es": "Notificaciones en bloqueo",
-   "in": "Notifikasi layar kunci"
+   "in": "Notifikasi layar kunci",
+   "ja": "ロック画面の通知"
   },
   "desc": {
    "en": "What shows when locked",
    "es": "Qué se ve bloqueado",
-   "in": "Yang tampil saat terkunci"
+   "in": "Yang tampil saat terkunci",
+   "ja": "ロック中に表示する内容"
   },
   "targets": [
    {
@@ -1411,12 +1527,14 @@
   "title": {
    "en": "App icon badges",
    "es": "Insignias de iconos",
-   "in": "Lencana ikon aplikasi"
+   "in": "Lencana ikon aplikasi",
+   "ja": "アプリアイコンのバッジ"
   },
   "desc": {
    "en": "Notification dots per app",
    "es": "Puntos de notificación por app",
-   "in": "Titik notifikasi per aplikasi"
+   "in": "Titik notifikasi per aplikasi",
+   "ja": "アプリごとの通知ドット"
   },
   "targets": [
    {

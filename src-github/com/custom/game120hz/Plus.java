@@ -78,7 +78,7 @@ final class Plus {
     static View supportSection(Activity a) { return null; }
     static View backupSection(Activity a) { return null; }
     static boolean backupLocked(Context c) { return false; }
-    static int[][] changelog(int[] current) { return new int[][]{current}; }
+    static int[][] changelog(int[]... current) { return current; }
     static void refreshWall(Activity a, Runnable changed) {}
     static View setupWall(Activity a) { return null; }
 

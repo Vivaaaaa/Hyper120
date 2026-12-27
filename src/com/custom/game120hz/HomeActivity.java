@@ -96,7 +96,8 @@ public class HomeActivity extends Activity implements Subpages.Owner {
     private LinearLayout listCard;
     private TextView emptyText;
     private Switch autoSwitch;
-    private LinearLayout healthSlot, bannerSlot;
+    static final String FREE_FIRE_URL = "https://hyper120.aten-systems.site/games/free-fire/";
+    private LinearLayout healthSlot, bannerSlot, freeFireSlot;
     private TextView heroCaption;
     private int checkResultTarget;
     private int checkDisplayHz;
@@ -145,15 +146,19 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             && System.currentTimeMillis() - beat > 60_000L && beat > FpsApplier.updatedAt(this);
 
         Shell.init(this);
+        if (savedInstanceState != null) filter = savedInstanceState.getInt("filter", FILTER_ALL);
         buildShell(savedInstanceState != null ? savedInstanceState.getInt(EXTRA_TAB, TAB_HOME)
             : getIntent().getIntExtra(EXTRA_TAB, TAB_HOME));
 
+        if (savedInstanceState != null) appSearch.setText(savedInstanceState.getString("query", ""));
+
         updateSegments();
-        updateStatusChip(FpsApplier.isPowerKeeperInstalled(this));
-        applyNow(false, "App started");
+        updateStatusChip(FpsApplier.isSupported(this));
+        applyNow(false, getString(R.string.log_started));
         syncServiceState(FpsApplier.isAutoEnabled(this));
         FpsApplier.recordAppActiveDay(this);
         FpsApplier.pingActiveUser(this);
+        appsChanged();   // everything up to now is in the list loaded next
         loadInstalledAppsAsync();
         GameCaps.refreshAsync(this, this::rebindTags);
         Community.refreshAsync(this);
@@ -317,6 +322,8 @@ public class HomeActivity extends Activity implements Subpages.Owner {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt(EXTRA_TAB, currentTab);
+        out.putInt("filter", filter);
+        if (appSearch != null) out.putString("query", appSearch.getText().toString());
     }
 
     @Override
@@ -369,6 +376,9 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         bannerSlot = new LinearLayout(this);
         bannerSlot.setOrientation(LinearLayout.VERTICAL);
         if (!Plus.STORE) content.addView(bannerSlot);   // tips are all that pays for this build: ask right under the main card
+        freeFireSlot = new LinearLayout(this);
+        freeFireSlot.setOrientation(LinearLayout.VERTICAL);
+        content.addView(freeFireSlot);
         content.addView(buildSettings());
         if (Plus.STORE) content.addView(bannerSlot);
         refreshBanner();
@@ -420,9 +430,10 @@ public class HomeActivity extends Activity implements Subpages.Owner {
                 android.net.Uri.parse("package:" + getPackageName())));
             return;
         }
+        GameWatcher.overlayChosen(this, checked);
         OverlayService.setOn(this, checked);
         if (checked) UiHelper.askNotifications(this);
-        appendLog("Overlay " + (checked ? "on" : "off"));
+        logSwitch(R.string.overlay_title_short, checked);
         b.postDelayed(this::refreshOverlayCard, 250);
     }
 
@@ -470,12 +481,17 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         if (deviceTab != null) deviceTab.setLive(false);
         Glass.Light.I.stop();
         if (watch != null) watch.stop();
-        CheckPage.onActivityPause();
-        if (check != null) {   // don't leave the window pinned to a rate or the button half-filled
-            check.cancel();
-            check = null;
-            resetApplyButton();
-        }
+        CheckPage.onActivityPause(this);
+        if (toolsTab != null) toolsTab.onPause();
+        cancelApplyCheck();
+    }
+
+    /** Don't leave the window pinned to a rate or the button half-filled. */
+    void cancelApplyCheck() {
+        if (check == null) return;
+        check.cancel();
+        check = null;
+        resetApplyButton();
     }
 
     private void ensureOnboarded() {
@@ -492,7 +508,11 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         Plus.resume(this);
         Glass.Light.I.start(this);
         if (watch != null) watch.start();
-        CheckPage.onActivityResume();   // live glass lighting follows device tilt while the app is visible
+        CheckPage.onActivityResume(this);   // live glass lighting follows device tilt while the app is visible
+        if (toolsTab != null) toolsTab.onResume();
+        reloadChangedApps();
+        syncAutoSwitch();
+        GamePages.refreshAccess(this);
         OverlayService.sync(this);   // starts it once "Display over other apps" was granted
         if (askOnOverlayGrant) {
             askOnOverlayGrant = false;
@@ -506,6 +526,41 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         ensureOnboarded();
         checkForUpdate();
         if (Tour.pending(this) && FpsApplier.isOnboarded(this)) nav.postDelayed(this::startTour, 450);
+    }
+
+    /** Where Android's list of installed and removed apps was last read. */
+    private int packageSeq;
+
+    /** True when an app was installed, updated or removed since the last call. */
+    private boolean appsChanged() {
+        android.content.pm.ChangedPackages p = getPackageManager().getChangedPackages(packageSeq);
+        if (p == null) return false;
+        packageSeq = p.getSequenceNumber();
+        return true;
+    }
+
+    /** Back in the app: show what was installed meanwhile, and what the background ticked. */
+    private void reloadChangedApps() {
+        if (appsLoading || !appsChanged()) return;
+        selectedPackages = FpsApplier.loadPackages(this);
+        FpsApplier.syncInstalledGamesAsync(this, this::onScanDone);
+        loadInstalledAppsAsync();
+    }
+
+    /** The tile, the widget and automations change the switch too, also from the shade over this screen. */
+    private void syncAutoSwitch() {
+        if (autoSwitch == null || autoSwitch.isChecked() == FpsApplier.isAutoEnabled(this)) return;
+        autoSwitch.setOnCheckedChangeListener(null);
+        autoSwitch.setChecked(FpsApplier.isAutoEnabled(this));
+        autoSwitch.setOnCheckedChangeListener(onAutoSwitch);
+        updateStatusChip(FpsApplier.isSupported(this));
+        updateHealth();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) syncAutoSwitch();
     }
 
     private void startTour() {
@@ -523,22 +578,30 @@ public class HomeActivity extends Activity implements Subpages.Owner {
     /** Re-tags rows after a newer game list was downloaded. */
     private void rebindTags() {
         for (AppEntry e : allApps) if (e.sub != null) bindSub(e);
-        appendLog("Game list updated (v" + GameCaps.version() + ")");
+        appendLog(getString(R.string.log_games_updated, GameCaps.version()));
     }
 
     // ---------------------------------------------------------------- health
 
     private void updateHealth() {
+        updateFreeFire();
         if (healthSlot == null) return;
         healthSlot.removeAllViews();
+        if (Backend.other(this) != null) {   // always there, above any setup step: nobody should take this support for finished
+            LinearLayout card = (LinearLayout) healthCard(R.string.brand_experimental_title, R.string.brand_experimental_body, null);
+            card.removeViewAt(card.getChildCount() - 1);
+            healthSlot.addView(card);
+        }
         int sysRate = FpsApplier.getSystemRefreshSetting(this);
         int panelMax = FpsApplier.getMaxSupportedFps(this);
-        if (!FpsApplier.isPowerKeeperInstalled(this)) {
+        if (!FpsApplier.isSupported(this)) {
             LinearLayout card = (LinearLayout) healthCard(R.string.health_unsupported_title, R.string.health_unsupported_body, null);
             LinearLayout actions = (LinearLayout) card.getChildAt(card.getChildCount() - 1);
             actions.removeAllViews();
             actions.addView(actionChip(getString(R.string.check_faq), UiHelper.COL_WARN, v -> openFaq()));
             healthSlot.addView(card);
+        } else if (Backend.other(this) != null && brandCard(Backend.other(this))) {
+            return;
         } else if (FpsApplier.sendRefusal(this) != null) {
             LinearLayout card = (LinearLayout) healthCard(R.string.health_refused_title, R.string.health_refused_body, null);
             LinearLayout actions = (LinearLayout) card.getChildAt(card.getChildCount() - 1);
@@ -564,7 +627,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             TextView title = (TextView) ((LinearLayout) card.getChildAt(0)).getChildAt(1);
             title.setText(getString(R.string.health_refresh_title, sysRate));
             healthSlot.addView(card);
-        } else if (sysRate > 0 && sysRate < panelMax) {
+        } else if (Backend.other(this) == null && sysRate > 0 && sysRate < panelMax) {
             LinearLayout card = (LinearLayout) healthCard(R.string.health_below_max_title, R.string.health_below_max_body, null);
             LinearLayout actions = (LinearLayout) card.getChildAt(card.getChildCount() - 1);
             actions.removeAllViews();
@@ -585,7 +648,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
                 batteryDismissed = true;
                 updateHealth();
             }));
-        } else if (FpsApplier.getEffectiveTargetFps(this) > 90
+        } else if (Backend.other(this) == null && FpsApplier.getEffectiveTargetFps(this) > 90
             && !getSharedPreferences("hyper120_tips", MODE_PRIVATE).getBoolean(K_TIP_TURBO, false)) {
             // Game Turbo's Balanced mode caps many games at 90 FPS even when the override works.
             LinearLayout card = (LinearLayout) healthCard(R.string.health_turbo_title, R.string.health_turbo_body, null);
@@ -598,6 +661,74 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             }));
             healthSlot.addView(card);
         }
+    }
+
+    /** Free Fire picks which phones go above 60, so its players get a button to the page that explains it. */
+    private void updateFreeFire() {
+        if (freeFireSlot == null) return;
+        boolean here = false;
+        for (String pkg : new String[]{"com.dts.freefireth", "com.dts.freefiremax", "com.garena.game.ffi", "com.garena.ffvn"}) {
+            try {
+                getPackageManager().getPackageInfo(pkg, 0);
+                here = true;
+            } catch (PackageManager.NameNotFoundException ignored) {
+            }
+        }
+        if (here == freeFireSlot.getChildCount() > 0) return;
+        freeFireSlot.removeAllViews();
+        if (!here) return;
+        LinearLayout card = UiHelper.card(this);
+        card.setPadding(dp(14), dp(3), dp(14), dp(3));
+        LinearLayout row = UiHelper.row(this, R.drawable.ui_gamepad, UiHelper.COL_WARN, getString(R.string.freefire_title), getString(R.string.freefire_sub),
+            UiHelper.icon(this, R.drawable.ui_chevron, UiHelper.COL_DIM, 18), v -> UiHelper.openUrl(this, FREE_FIRE_URL));
+        Motion.pressable(row, 0.98f);
+        card.addView(row);
+        freeFireSlot.addView(card);
+    }
+
+    /** Android 15 and later hold games at 60, and only Shizuku can lift that. */
+    private boolean shizukuTip() {
+        android.content.SharedPreferences tips = getSharedPreferences("hyper120_tips", MODE_PRIVATE);
+        if (android.os.Build.VERSION.SDK_INT < 35 || tips.getBoolean("shizuku_games", false)) return false;
+        LinearLayout card = (LinearLayout) healthCard(R.string.brand_tip_title, R.string.brand_tip_body, null);
+        LinearLayout actions = (LinearLayout) card.getChildAt(card.getChildCount() - 1);
+        actions.removeAllViews();
+        actions.addView(actionChip("Shizuku", UiHelper.COL_WARN, v -> {
+            if (Shell.state(this) == Shell.NO_PERMISSION) Shell.requestPermission();
+            else ToolsTab.showShizukuSetup(this);
+        }));
+        actions.addView(actionChip(getString(R.string.health_got_it), UiHelper.COL_MUTED, v -> {
+            tips.edit().putBoolean("shizuku_games", true).apply();
+            updateHealth();
+        }));
+        healthSlot.addView(card);
+        return true;
+    }
+
+    /** What a phone without PowerKeeper still needs, or why it said no. False when all is well. */
+    private boolean brandCard(Backend b) {
+        int need = b.need(this);
+        String refusal = FpsApplier.sendRefusal(this);
+        if (need == Backend.NEED_NONE && refusal == null) return b == Backend.OVERLAY && shizukuTip();
+        int body = need == Backend.NEED_OVERLAY ? R.string.brand_need_overlay : need == Backend.NEED_SHIZUKU ? R.string.brand_need_shizuku : need == Backend.NEED_FRONT_APP ? R.string.brand_need_front
+            : need == Backend.NEED_BACKGROUND ? R.string.brand_need_background : R.string.brand_refused_body;
+        LinearLayout card = (LinearLayout) healthCard(need == Backend.NEED_NONE ? R.string.health_refused_title : R.string.brand_need_title, body, null);
+        LinearLayout actions = (LinearLayout) card.getChildAt(card.getChildCount() - 1);
+        actions.removeAllViews();
+        if (need == Backend.NEED_OVERLAY) {
+            actions.addView(actionChip(getString(R.string.brand_allow), UiHelper.COL_WARN, v -> UiHelper.openSettings(this, OverlayBackend.permission(this))));
+        } else if (need == Backend.NEED_SHIZUKU) {
+            actions.addView(actionChip("Shizuku", UiHelper.COL_WARN, v -> {
+                if (Shell.state(this) == Shell.NO_PERMISSION) Shell.requestPermission();
+                else ToolsTab.showShizukuSetup(this);
+            }));
+        } else if (need == Backend.NEED_FRONT_APP) {
+            actions.addView(actionChip(getString(R.string.auto_access), UiHelper.COL_WARN, v -> GamePages.needsForeground(this)));
+        } else if (need == Backend.NEED_NONE) {
+            actions.addView(actionChip(getString(R.string.check_faq), UiHelper.COL_WARN, v -> openFaq()));
+        }
+        healthSlot.addView(card);
+        return true;
     }
 
     private void openGameTurbo() {
@@ -873,7 +1004,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
                 FpsApplier.setTargetFps(this, fps);
                 updateSegments();
                 if (FpsApplier.isAutoEnabled(this)) syncServiceState(true);
-                applyNow(true, "Target " + fps + "Hz");
+                applyNow(true, getString(R.string.btn_apply, fps));
                 Hyper120TileService.requestTileSync(this);
             });
             seg.add(s);
@@ -884,7 +1015,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
 
         applyBtn = UiHelper.button(this, "", R.drawable.ui_zap, true, v -> {
             v.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
-            applyNow(false, "Manual tap");
+            applyNow(false, getString(R.string.btn_apply, FpsApplier.getEffectiveTargetFps(this)));
             startCheck();
         });
         ((LinearLayout.LayoutParams) applyBtn.getLayoutParams()).topMargin = dp(10);
@@ -938,6 +1069,17 @@ public class HomeActivity extends Activity implements Subpages.Owner {
 
     // ---------------------------------------------------------------- settings
 
+    private final android.widget.CompoundButton.OnCheckedChangeListener onAutoSwitch = (b, on) -> {
+        FpsApplier.setAutoEnabled(this, on);
+        syncServiceState(on);
+        if (on) UiHelper.askNotifications(this);
+        Hyper120Widget.updateAll(this);
+        updateStatusChip(FpsApplier.isSupported(this));
+        updateHealth();
+        Hyper120TileService.requestTileSync(this);
+        logSwitch(R.string.set_bg_title, on);
+    };
+
     private View buildSettings() {
         LinearLayout card = UiHelper.card(this);
         card.setLayoutParams(UiHelper.matchWrap(this, 10));
@@ -949,15 +1091,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             getString(R.string.set_bg_title), getString(R.string.set_bg_sub), autoSwitch, null);
         autoRow.setOnClickListener(v -> autoSwitch.toggle());
         autoRow.setBackground(UiHelper.ripple(this, null, 14));
-        autoSwitch.setOnCheckedChangeListener((b, on) -> {
-            FpsApplier.setAutoEnabled(this, on);
-            syncServiceState(on);
-            if (on) UiHelper.askNotifications(this);
-            Hyper120Widget.updateAll(this);
-            updateStatusChip(FpsApplier.isPowerKeeperInstalled(this));
-            Hyper120TileService.requestTileSync(this);
-            appendLog("Background override " + (on ? "on" : "off"));
-        });
+        autoSwitch.setOnCheckedChangeListener(onAutoSwitch);
         card.addView(autoRow);
         card.addView(UiHelper.divider(this, 58));
 
@@ -971,10 +1105,10 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             FpsApplier.setAutoAddGamesEnabled(this, on);
             if (on) {
                 selectedPackages = FpsApplier.syncInstalledGames(this);
-                applyNow(false, "Auto-add on");
+                applyNow(false, getString(R.string.set_add_title));
                 loadInstalledAppsAsync();
             } else {
-                appendLog("Auto-add games off");
+                logSwitch(R.string.set_add_title, false);
             }
         });
         card.addView(addRow);
@@ -991,11 +1125,11 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             if (on) {
                 int added = FpsApplier.syncSmartAppsCount(this);
                 selectedPackages = FpsApplier.loadPackages(this);
-                applyNow(false, "Smart-add apps on (+" + added + ")");
+                applyNow(false, getString(R.string.set_smart_apps_title) + " (+" + added + ")");
                 loadInstalledAppsAsync();
                 Toast.makeText(this, getString(R.string.smart_apps_added, added), Toast.LENGTH_SHORT).show();
             } else {
-                appendLog("Smart-add apps off");
+                logSwitch(R.string.set_smart_apps_title, false);
             }
         });
         card.addView(smartRow);
@@ -1128,7 +1262,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             getString(R.string.overlay_snap_sub), OverlayService.snap(this), true, OverlayService.K_SNAP, holder));
         opts.addView(UiHelper.divider(this, 58));
         opts.addView(optionRow(R.drawable.ui_gamepad, 0xFF818CF8, getString(R.string.overlay_auto),
-            getString(OverlayService.canSeeForeground(this) ? R.string.overlay_auto_sub : R.string.overlay_auto_sub_noadb),
+            getString(OverlayService.canSeeForeground(this) ? R.string.overlay_auto_sub : R.string.auto_access_off),
             OverlayService.autoGames(this), OverlayService.canSeeForeground(this), OverlayService.K_AUTO, holder));
         opts.addView(UiHelper.divider(this, 58));
         opts.addView(optionRow(R.drawable.ui_plug, UiHelper.COL_TEAL, getString(R.string.overlay_prefer_live),
@@ -1159,7 +1293,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         row.setAlpha(enabled ? 1f : 0.55f);
         row.setOnClickListener(v -> {
             if (enabled) sw.toggle();
-            else if (key.equals(OverlayService.K_AUTO)) { holder[0].dismiss(); ToolsTab.showShizukuSetup(this); }
+            else if (key.equals(OverlayService.K_AUTO)) { holder[0].dismiss(); GamePages.needsForeground(this); }
             else { holder[0].dismiss(); Plus.openStore(this); }
         });
         return row;
@@ -1466,6 +1600,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         Perks.removeListener(onPerks);
         if (toolsTab != null) toolsTab.destroy();
         if (deviceTab != null) deviceTab.setLive(false);
+        CheckPage.onActivityDestroy(this);
         // Let the icons go as soon as the screen closes; the background service stays light.
         allApps.clear();
         if (listCard != null) listCard.removeAllViews();
@@ -1476,7 +1611,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
     private void onScanDone(Set<String> scanned) {
         if (isDestroyed() || selectedPackages == null) return;
         if (!selectedPackages.addAll(scanned)) return;
-        applyNow(false, "Auto-add");
+        applyNow(false, getString(R.string.set_add_title));
         if (listCard != null) {
             updateFilterChips();
             refreshList();
@@ -1631,14 +1766,12 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         row.setOnClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
             boolean nowOn = !selectedPackages.contains(e.packageName);
-            if (nowOn) selectedPackages.add(e.packageName);
-            else selectedPackages.remove(e.packageName);
             FpsApplier.setPackageIgnored(this, e.packageName, !nowOn);
-            FpsApplier.savePackages(this, selectedPackages);
-            appendLog((nowOn ? "Added " : "Removed ") + e.packageName);
+            selectedPackages = FpsApplier.setSelected(this, e.packageName, nowOn);
+            appendLog((nowOn ? "+ " : "\u2212 ") + e.packageName);
             styleCheck(e, true);
             updateFilterChips();
-            applyNow(true, "Selection updated");
+            applyNow(true, getString(R.string.filter_selected));
         });
     }
 
@@ -1739,7 +1872,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         LinearLayout line = new LinearLayout(this);
         seg.addView(line);
         for (int val : values) {
-            String label = val == 0 ? getString(R.string.dlg_rate_default, FpsApplier.getTargetFps(this)) : String.valueOf(val);
+            String label = val == 0 ? getString(R.string.dlg_rate_default, FpsApplier.getEffectiveTargetFps(this)) : String.valueOf(val);
             TextView o = UiHelper.text(this, label, 13.5f, UiHelper.COL_MUTED, UiHelper.TF_BOLD);
             o.setGravity(Gravity.CENTER);
             o.setSingleLine(true);
@@ -1753,11 +1886,11 @@ public class HomeActivity extends Activity implements Subpages.Owner {
                 android.widget.Toast.makeText(this, val == 0
                     ? getString(R.string.game_rate_default, e.label)
                     : getString(R.string.game_rate_saved, e.label, val), android.widget.Toast.LENGTH_SHORT).show();
-                appendLog(e.packageName + " rate " + (val == 0 ? "default" : val + "Hz"));
-                if (selectedPackages.contains(e.packageName)) applyNow(false, "Game rate");
+                appendLog(e.packageName + ": " + (val == 0 ? label : val + "Hz"));
+                if (selectedPackages.contains(e.packageName)) applyNow(false, getString(R.string.dlg_rate_title));
             });
-            line.addView(o, new LinearLayout.LayoutParams(0, dp(40), val == 0 ? 1.9f : 1f));
-            if (val == 0 && rates.length > 4) {   // a 165 / 185 Hz screen: the default gets its own line
+            line.addView(o, new LinearLayout.LayoutParams(0, dp(40), 1f));
+            if (val == 0) {   // its own line: beside the rates it is cut off in some languages
                 line = new LinearLayout(this);
                 seg.addView(line);
             }
@@ -1819,7 +1952,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         content.setOrientation(LinearLayout.VERTICAL);
         content.addView(UiHelper.text(this, e.label, 18, UiHelper.COL_TEXT, UiHelper.TF_BOLD));
         boolean selected = selectedPackages.contains(e.packageName);
-        boolean pkOk = FpsApplier.isPowerKeeperInstalled(this);
+        boolean pkOk = FpsApplier.isSupported(this);
         GameCaps.Info caps = GameCaps.get(e.packageName);
         TextView summary = UiHelper.text(this, gameRequestStatus(e), 14, UiHelper.COL_TEXT, UiHelper.TF_MEDIUM);
         summary.setLineSpacing(dp(4), 1f);
@@ -1848,15 +1981,18 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             }
             int sysRate = FpsApplier.getSystemRefreshSetting(this);
             int maxHz = FpsApplier.getMaxSupportedFps(this);
-            if (sysRate <= 0) {
+            boolean xiaomi = Backend.other(this) == null;   // the next hints are about HyperOS
+            if (xiaomi && sysRate <= 0) {
                 preflight.append("\u2022 ").append(getString(R.string.preflight_refresh_unknown)).append("\n");
-            } else if (sysRate < maxHz) {
+            } else if (xiaomi && sysRate < maxHz) {
                 preflight.append("\u2022 ").append(getString(R.string.preflight_refresh_low, sysRate, maxHz)).append("\n");
             }
-            preflight.append("\u2022 ").append(getString(R.string.preflight_gameturbo));
-            TextView preView = UiHelper.text(this, preflight.toString(), 12.5f, UiHelper.COL_MUTED, UiHelper.TF_REGULAR);
-            preView.setLineSpacing(dp(3), 1f);
-            content.addView(preView, UiHelper.matchWrap(this, 10));
+            if (xiaomi) preflight.append("\u2022 ").append(getString(R.string.preflight_gameturbo));
+            if (preflight.length() > 0) {
+                TextView preView = UiHelper.text(this, preflight.toString().trim(), 12.5f, UiHelper.COL_MUTED, UiHelper.TF_REGULAR);
+                preView.setLineSpacing(dp(3), 1f);
+                content.addView(preView, UiHelper.matchWrap(this, 10));
+            }
         }
 
         Subpages.Handle dialog = Subpages.page(this, content);
@@ -1872,15 +2008,24 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         dialog.show();
     }
 
-    private String gameRequestStatus(AppEntry e) {
+    private String gameRequestStatus(AppEntry e) { return gameRequestStatus(this, e); }
+
+    /** Reports are read by people and by the reply bot, so they stay in English whatever the app's language is. */
+    static android.content.Context english(android.content.Context c) {
+        android.content.res.Configuration conf = new android.content.res.Configuration(c.getResources().getConfiguration());
+        conf.setLocale(Locale.US);
+        return c.createConfigurationContext(conf);
+    }
+
+    private String gameRequestStatus(android.content.Context words, AppEntry e) {
         boolean selected = selectedPackages.contains(e.packageName);
         FpsApplier.SentRequest sent = FpsApplier.lastRequest(this, e.packageName);
         String status = selected
-            ? getString(R.string.game_check_selected, FpsApplier.getEffectiveGameFps(this, e.packageName))
-            : getString(R.string.game_check_unselected);
-        if (sent == null) return status + "\n" + getString(R.string.game_check_no_request);
+            ? words.getString(R.string.game_check_selected, FpsApplier.getEffectiveGameFps(this, e.packageName))
+            : words.getString(R.string.game_check_unselected);
+        if (sent == null) return status + "\n" + words.getString(R.string.game_check_no_request);
         long elapsed = (android.os.SystemClock.elapsedRealtime() - sent.sentAt) / 1000;
-        return status + "\n" + getString(R.string.game_check_last_request, sent.rate, elapsed);
+        return status + "\n" + words.getString(R.string.game_check_last_request, sent.rate, elapsed);
     }
 
     /** "Stuck at 60" only makes sense when the game is ticked, can go higher, and a request above 60 was sent. */
@@ -1889,7 +2034,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
     }
 
     private void showReportSheet(AppEntry e) {
-        if (!FpsApplier.isPowerKeeperInstalled(this)) {
+        if (!FpsApplier.isSupported(this)) {
             Toast.makeText(this, getString(R.string.report_blocked_unsupported), Toast.LENGTH_LONG).show();
             return;
         }
@@ -1932,9 +2077,18 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         holder[0].show();
     }
 
+    /** Many games never set a category, so only one that says it is something else counts as an app. */
+    private boolean knownAsApp(AppEntry e) {
+        try {
+            return e.isSmartApp || getPackageManager().getApplicationInfo(e.packageName, 0).category != ApplicationInfo.CATEGORY_UNDEFINED;
+        } catch (PackageManager.NameNotFoundException gone) {
+            return e.isSmartApp;
+        }
+    }
+
     /** Opens a GitHub issue pre-filled with the game, the result and this phone's ROM details. */
     private void openGameReport(AppEntry e, String result) {
-        if (!FpsApplier.isPowerKeeperInstalled(this)) {
+        if (!FpsApplier.isSupported(this)) {
             Toast.makeText(this, getString(R.string.report_blocked_unsupported), Toast.LENGTH_LONG).show();
             return;
         }
@@ -1944,11 +2098,11 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         } catch (Exception ignored) {
         }
         GameCaps.Info caps = GameCaps.get(e.packageName);
-        String title = (e.isGame ? "[Game] " : "[App] ") + e.label + " - " + result + " - " + FpsApplier.getDeviceName(this)
+        String title = (e.isGame || !knownAsApp(e) ? "[Game] " : "[App] ") + e.label + " - " + result + " - " + FpsApplier.modelName()
             + " (" + FpsApplier.romRegion() + ")";
         String body = "### Game\n" + e.label + " (`" + e.packageName + "` v" + gameVer + ")\n"
             + "Listed as: " + (caps == null ? "not in list" : caps.cap + " max") + "\n"
-            + gameRequestStatus(e) + "\n\n"
+            + gameRequestStatus(english(this), e) + "\n\n"
             + "### Result\n" + result + "\n\n"
             + "### Device\n```\n" + FpsApplier.deviceReport(this) + "\n```\n\n"
             + "### Notes\n- FPS options shown in the game:\n- Selected FPS option, graphics preset and game mode:"
@@ -1957,7 +2111,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
                 ? String.format(Locale.US, "requested %d Hz | display %d Hz | Hyper120 test %.1f FPS",
                     checkResultTarget, checkDisplayHz, checkMeasuredFps) : "not run for current target") + "\n"
             + FpsApplier.backgroundReport(this)
-            + (result.equals("Not sure") ? "" : Community.reportBlock(this, e.packageName, result.startsWith("Works")));
+            + (result.equals("Not sure") || Backend.other(this) != null && FpsApplier.sendRefusal(this) != null ? "" : Community.reportBlock(this, e.packageName, result.startsWith("Works")));
         try {
             UiHelper.openUrl(this, UiHelper.GITHUB_REPO_URL + "/issues/new?title="
                 + java.net.URLEncoder.encode(title, "UTF-8") + "&body=" + java.net.URLEncoder.encode(body, "UTF-8"));
@@ -2019,8 +2173,9 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             if (res.packages.size() > show) sb.append(" +").append(res.packages.size() - show);
             preview = " [" + sb + "]";
         }
-        appendLog(reason + ": " + res.fps + "Hz → " + res.count + " apps"
-            + (res.refused ? " (refused)" : res.powerKeeperFound ? "" : " (PowerKeeper missing)") + preview);
+        appendLog(reason + ": " + res.fps + "Hz → " + getResources().getQuantityString(R.plurals.apps_count, res.count, res.count)
+            + (res.refused ? " (" + getString(R.string.health_refused_title) + ")"
+                : res.powerKeeperFound ? "" : " (" + getString(R.string.chip_pk_missing) + ")") + preview);
 
         if (animateBtn) animateApplyButton(res);
         Hyper120Widget.updateAll(this);
@@ -2088,6 +2243,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
             if (anim != null) anim.cancel();
             android.view.Choreographer.getInstance().removeFrameCallback(this);
             setWindowRate(0);
+            FpsApplier.endTest(HomeActivity.this);   // give the test rate back
         }
 
         @Override
@@ -2109,6 +2265,12 @@ public class HomeActivity extends Activity implements Subpages.Owner {
                     java.util.Arrays.sort(s);
                     measured = 1_000_000_000f / s[n / 2];
                 }
+                if (Backend.refused(HomeActivity.this)) {
+                    check = null;
+                    resetApplyButton();
+                    updateHealth();   // says why
+                    return;
+                }
                 onCheckDone(fps, displayHz, measured);
                 return;
             }
@@ -2116,7 +2278,8 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         }
     }
 
-    private void setWindowRate(int fps) {
+    private void setWindowRate(int target) {
+        int fps = Backend.windowRate(this, target);
         try {
             android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
             lp.preferredDisplayModeId = 0;
@@ -2138,15 +2301,13 @@ public class HomeActivity extends Activity implements Subpages.Owner {
     }
 
     private void startCheck() {
-        if (check != null) {
-            check.cancel();
-            check = null;
-        }
+        cancelApplyCheck();
         checkResultTarget = 0;
         updateSegments();
         int fps = FpsApplier.getEffectiveTargetFps(this);
         // A refused request means there is nothing to measure.
-        if (!FpsApplier.isPowerKeeperInstalled(this) || FpsApplier.sendRefusal(this) != null) return;
+        if (!FpsApplier.isSupported(this) || Backend.blocked(this)) return;
+        if (Backend.other(this) == null && FpsApplier.sendRefusal(this) != null) return;
         check = new OverrideCheck(fps);
         check.begin();
     }
@@ -2167,12 +2328,12 @@ public class HomeActivity extends Activity implements Subpages.Owner {
 
     private void onCheckDone(int fps, int displayHz, float measured) {
         check = null;
-        int verdict = checkVerdict(fps, displayHz, measured);
+        boolean ignored = Backend.ignored(this, fps, displayHz);
+        int verdict = ignored ? CHECK_FAIL : checkVerdict(fps, displayHz, measured);
         boolean verified = verdict == CHECK_VERIFIED;
         boolean partial = verdict == CHECK_PARTIAL;
         boolean raiseSetting = partial && phoneSettingBelow(fps, FpsApplier.getSystemRefreshSetting(this));
-        appendLog(String.format(Locale.US, "Check %dHz: display %dHz, Hyper120 test %.1f FPS",
-            fps, displayHz, measured));
+        appendLog(getString(R.string.log_check, fps, displayHz, measured));
         resetApplyButton();
 
         int accent = verified ? UiHelper.COL_TEAL : UiHelper.COL_WARN;
@@ -2201,7 +2362,7 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         boolean refreshLow = FpsApplier.isRateLocked(this, fps);
         int bodyRes = verified ? R.string.check_result_scope
             : partial ? (raiseSetting ? R.string.check_partial_raise : R.string.check_partial_choose)
-            : refreshLow ? R.string.check_fail_refresh : R.string.check_fail_body;
+            : refreshLow ? R.string.check_fail_refresh : ignored ? R.string.brand_refused_body : R.string.check_fail_body;
         TextView body = UiHelper.text(this, partial && !raiseSetting ? getString(bodyRes, displayHz) : getString(bodyRes),
             13, UiHelper.COL_MUTED, UiHelper.TF_REGULAR);
         body.setLineSpacing(dp(3), 1f);
@@ -2348,6 +2509,10 @@ public class HomeActivity extends Activity implements Subpages.Owner {
         d.setTint(UiHelper.COL_ON_PRIMARY);
         d.setBounds(0, 0, dp(18), dp(18));
         applyBtn.setCompoundDrawables(d, null, null, null);
+    }
+
+    private void logSwitch(int name, boolean on) {
+        appendLog(getString(name) + ": " + getString(on ? R.string.widget_status_on : R.string.widget_status_off));
     }
 
     void appendLog(String msg) {

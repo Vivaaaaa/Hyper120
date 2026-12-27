@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Hyper120</string>
+    <string name="app_name" translatable="false">Hyper120</string>
 
     <!-- Home -->
     <string name="main_device_line">%1$s · Android %2$s · up to %3$dHz</string>
@@ -91,7 +91,7 @@
     <string name="v_not_supported">Not supported</string>
     <string name="v_not_supported_body">PowerKeeper isn\'t installed, so this ROM can\'t receive the override.</string>
     <string name="v_testing60">Testing 60 Hz</string>
-    <string name="v_testing60_body">Pick a higher rate below to test whether the cap is lifted.</string>
+    <string name="v_testing60_body">Pick a higher rate above to test whether the cap is lifted.</string>
     <string name="v_works">%d Hz works</string>
     <string name="v_clamped">Clamped at %d</string>
     <string name="copied">Copied</string>
@@ -165,10 +165,6 @@
     <string name="wn_title">Updated to v%s</string>
     <string name="wn_kept">Your games and settings are kept. Nothing was reset.</string>
     <string name="wn_new">What’s new</string>
-    <string name="wn_tester">Clearer Apply results</string>
-    <string name="wn_faq">Common questions in setup</string>
-    <string name="wn_rates">Better handling for 144 Hz and higher</string>
-    <string name="wn_check">Settings button on each game</string>
     <string name="wn_next">Next, check your display and in-game settings.</string>
     <string name="check_running">Checking %dHz…</string>
     <string name="check_fail_title_unknown">Couldn’t confirm %d Hz</string>
@@ -208,8 +204,17 @@
     <string name="game_check_play_guide">Play a match and check the game’s own FPS counter where available. This screen shows Hyper120’s request.</string>
     <string name="set_usage_title">Anonymous usage</string>
     <string name="set_usage_sub">Always on. Sends a random install ID and app version at most every 12 h for the active-user count.</string>
+    <string name="brand_experimental_title">Experimental on this phone</string>
+    <string name="brand_experimental_body">Hyper120 was made for Xiaomi, Redmi and POCO. Support for your brand is new and may not work yet. It doesn\'t need root.</string>
+    <string name="brand_need_title">One more step</string>
+    <string name="brand_need_shizuku">This brand only accepts a new refresh rate through Shizuku. Your own settings are saved first and put back when the game closes.</string>
+    <string name="brand_need_overlay">Allow Hyper120 to display over other apps. An invisible one-pixel window above the game asks the phone for the higher rate.</string>
+    <string name="brand_allow">Allow</string>
+    <string name="brand_need_front">This brand sets one rate for the whole screen, so Hyper120 has to see which app is open. It gives the rate back when you leave the game.</string>
+    <string name="brand_need_background">Turn on the background override. Hyper120 needs it to give the rate back when you leave the game.</string>
+    <string name="brand_refused_body">The phone didn\'t accept the refresh-rate request. Support for this brand is experimental.</string>
     <string name="health_unsupported_title">Unsupported device</string>
-    <string name="health_unsupported_body">Xiaomi PowerKeeper was not found. Hyper120 only works on Xiaomi, Redmi and POCO phones running MIUI or HyperOS.</string>
+    <string name="health_unsupported_body">Xiaomi PowerKeeper was not found. This phone has no refresh-rate method Hyper120 can use without root.</string>
     <string name="health_saver_title">Battery Saver is on</string>
     <string name="health_saver_body">Battery Saver can force games back to 60 Hz. Turn it off before testing.</string>
     <string name="health_open_battery">Battery settings</string>
@@ -281,7 +286,6 @@
     <string name="overlay_snap_sub">Glides to the nearest side</string>
     <string name="overlay_auto">Only over selected games</string>
     <string name="overlay_auto_sub">Hidden unless a ticked game is open</string>
-    <string name="overlay_auto_sub_noadb">Needs Shizuku</string>
     <string name="overlay_prefer_live">Use Live mode when available</string>
     <string name="overlay_prefer_live_sub">Real game FPS through Shizuku</string>
     <string name="theme_light">Light theme</string>
@@ -295,6 +299,20 @@
     <string name="about_ping_body">At most every 12 h after setup, the app calls hyper120.aten-systems.site/api/ping with a random install ID and the app version. No name, account, location or app list. It only counts active users.</string>
     <string name="plus_honest">Core 120Hz override stays free forever. Hyper120 lifts HyperOS\'s 60Hz cap and cannot bypass a game\'s own internal FPS limit.</string>
     <string name="log_empty">Nothing yet. Actions like Apply and selections show up here.</string>
+    <string name="cl_532_title">5.3.2 · Fixes from a full review</string>
+    <string name="cl_532_1">Shizuku works after a restart, without opening Hyper120 first</string>
+    <string name="cl_532_2">vivo and iQOO: the rate is now really applied. Tested on an iQOO tablet</string>
+    <string name="cl_532_3">Other brands: a check no longer passes when the phone ignored the request, and a test never leaves its rate on</string>
+    <string name="cl_532_4">The debloater reads your phone again before it switches anything off</string>
+    <string name="cl_531_title">5.3.1 · Japanese, and fixes for other brands</string>
+    <string name="cl_531_1">Japanese translation</string>
+    <string name="cl_531_2">Other brands: a request that fails is sent again, and reports say why</string>
+    <string name="cl_531_3">Reports use the phone\'s model, never the name you gave it</string>
+    <string name="cl_53_title">5.3 · First steps beyond Xiaomi</string>
+    <string name="cl_53_1">Experimental support for Samsung, OnePlus, Oppo, Realme, Pixel, Nothing, Motorola, Honor, Huawei, Tecno, Infinix, vivo and iQOO phones</string>
+    <string name="cl_53_2">New debloater page: search, filters, and several apps at once</string>
+    <string name="cl_53_3">The debloater locks apps your phone is using, and only removes built-in apps that can be restored</string>
+    <string name="cl_53_4">The check never counts a request your phone refused</string>
     <string name="cl_50_title">5.0 · All-round HyperOS toolkit</string>
     <string name="cl_50_1">New four-tab layout with a floating Liquid Glass bar and 120 Hz spring animations</string>
     <string name="cl_50_2" formatted="false">Live game FPS overlay with Shizuku (FPS, frame time, 1% low); Standard mode without it</string>
@@ -391,21 +409,28 @@
     <string name="debloat_protected">Protected</string>
     <string name="debloat_removed">Removed</string>
     <string name="debloat_disable">Disable</string>
-    <string name="debloat_uninstall">Remove for user</string>
     <string name="debloat_restore">Restore</string>
-    <string name="debloat_state_on">Enabled</string>
     <string name="debloat_state_disabled">Disabled</string>
     <string name="debloat_state_removed">Removed</string>
     <string name="debloat_none_here">Nothing from this list is on your phone.</string>
     <string name="debloat_none_removed">Nothing removed or disabled yet.</string>
-    <string name="debloat_confirm_disable">Disable %s?</string>
-    <string name="debloat_confirm_uninstall">Remove %s for your user?</string>
+    <string name="debloat_unknown_removed">Shizuku not connected, so Hyper120 can\'t see which apps are removed. Pick any to get the command that restores it.</string>
     <string name="debloat_reversible">Reversible: Restore puts it back with its data.</string>
     <string name="debloat_danger_title">Protected system package</string>
     <string name="debloat_danger_body">%1$s is part of HyperOS itself. %2$s.\n\nIf the phone misbehaves after this, restore it from the Removed tab or with: adb shell pm enable &lt;package&gt;. Hyper120 will only disable it, never remove it.</string>
     <string name="debloat_danger_ack">I understand what breaks</string>
     <string name="debloat_disable_anyway">Disable anyway</string>
     <string name="debloat_keep">Keep it</string>
+    <string name="debloat_lock_boot">Locked: phones can fail to start without it.</string>
+    <string name="debloat_lock_used">Locked: your phone is using this app right now.</string>
+    <string name="debloat_other_phone">This list was made for HyperOS. On your phone it only shows apps that are the same on every brand.</string>
+    <string name="debloat_search">Search apps</string>
+    <string name="debloat_installed">Installed</string>
+    <string name="debloat_all">All</string>
+    <string name="debloat_remove">Remove</string>
+    <string name="debloat_disable_only">Only disable them</string>
+    <string name="debloat_only_off">Can only be disabled</string>
+    <string name="debloat_unchanged">Your phone refused: %s</string>
     <string name="tweak_anim">Animation speed</string>
     <string name="tweak_anim_sub">1.0x is the default</string>
     <string name="tweak_apply">Apply</string>
@@ -565,4 +590,12 @@
     <string name="beta_title">Coming to Google Play</string>
     <string name="beta_body">One-tap updates, photo themes and session history. Testers get it first.</string>
     <string name="beta_join">Sign up to test</string>
+    <string name="freefire_title">Free Fire still at 60?</string>
+    <string name="freefire_sub">What you can do, and which phones go higher</string>
+    <string name="cl_531_4">A Free Fire button on Home, with what you can do about 60 FPS</string>
+    <string name="brand_tip_title">Games may stay at 60</string>
+    <string name="brand_tip_body">Android 15 and later hold many games at 60 FPS. Hyper120 can only lift that with Shizuku.</string>
+    <string name="log_started">App started</string>
+    <string name="log_games_updated">Game list updated (v%d)</string>
+    <string name="log_check">%1$d Hz check: display %2$d Hz, measured %3$.1f FPS</string>
 </resources>

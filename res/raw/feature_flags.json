@@ -1,80 +1,90 @@
 [
  {
   "flag": "settings_enable_monitor_phantom_procs",
-  "default": false,
+  "default": true,
   "title": {
    "en": "Phantom process killer",
    "es": "Cierre de procesos fantasma",
-   "in": "Pembunuh proses hantu"
+   "in": "Pembunuh proses hantu",
+   "ja": "ファントムプロセスの強制終了"
   },
   "desc": {
    "en": "Off stops Android killing child processes (Termux, emulators, some game launchers). Also sets max_phantom_processes to unlimited.",
    "es": "Desactivado evita que Android cierre procesos hijos (Termux, emuladores).",
-   "in": "Mati mencegah Android menutup proses anak (Termux, emulator)."
+   "in": "Mati mencegah Android menutup proses anak (Termux, emulator).",
+   "ja": "オフにすると、Androidが子プロセス（Termux、エミュレーター、一部のゲームランチャー）を終了しなくなります。max_phantom_processesも無制限にします。"
   },
   "extraFalse": "device_config put activity_manager max_phantom_processes 2147483647",
   "extraReset": "device_config delete activity_manager max_phantom_processes"
  },
  {
   "flag": "settings_bluetooth_hearing_aid",
-  "default": true,
+  "default": false,
   "title": {
    "en": "Bluetooth hearing aid support",
    "es": "Soporte de audífonos Bluetooth",
-   "in": "Dukungan alat bantu dengar Bluetooth"
+   "in": "Dukungan alat bantu dengar Bluetooth",
+   "ja": "Bluetooth補聴器のサポート"
   },
   "desc": {
    "en": "ASHA hearing aid page in Bluetooth settings",
    "es": "Página de audífonos ASHA en Bluetooth",
-   "in": "Halaman alat bantu dengar ASHA"
+   "in": "Halaman alat bantu dengar ASHA",
+   "ja": "Bluetooth設定のASHA補聴器ページ"
   },
   "extraFalse": null,
   "extraReset": null
  },
  {
   "flag": "settings_app_locale_opt_in_enabled",
-  "default": false,
+  "default": true,
   "title": {
    "en": "Per-app language for every app",
    "es": "Idioma por app para todas",
-   "in": "Bahasa per aplikasi untuk semua"
+   "in": "Bahasa per aplikasi untuk semua",
+   "ja": "すべてのアプリで言語を個別設定"
   },
   "desc": {
    "en": "Off lets you set a language for apps that didn't opt in",
    "es": "Desactivado permite elegir idioma para cualquier app",
-   "in": "Mati memungkinkan bahasa untuk aplikasi apa pun"
+   "in": "Mati memungkinkan bahasa untuk aplikasi apa pun",
+   "ja": "オフにすると、個別の言語設定に対応していないアプリでも言語を選べます"
   },
   "extraFalse": null,
   "extraReset": null
  },
  {
   "flag": "settings_volume_panel_in_systemui",
-  "default": true,
+  "default": false,
   "title": {
    "en": "Volume panel in System UI",
    "es": "Panel de volumen en System UI",
-   "in": "Panel volume di System UI"
+   "in": "Panel volume di System UI",
+   "ja": "システムUIの音量パネル"
   },
   "desc": {
    "en": "Newer AOSP volume panel where the ROM still ships it",
    "es": "Panel de volumen AOSP más nuevo",
-   "in": "Panel volume AOSP baru"
+   "in": "Panel volume AOSP baru",
+   "ja": "ROMに残っている場合、AOSPの新しい音量パネルを使います"
   },
   "extraFalse": null,
   "extraReset": null
  },
  {
   "flag": "settings_need_connected_ble_device_for_broadcast",
-  "default": false,
+  "default": true,
   "title": {
-   "en": "Auracast without a connected device",
-   "es": "Auracast sin dispositivo conectado",
-   "in": "Auracast tanpa perangkat terhubung"
+   "en": "Auracast needs a connected device",
+   "es": "Auracast exige un dispositivo conectado",
+   "in": "Auracast perlu perangkat terhubung",
+   "ja": "Auracastに接続機器を必須にする"
   },
   "desc": {
-   "en": "Lets LE Audio broadcast settings open without earbuds connected",
-   "es": "Abre ajustes de LE Audio sin auriculares",
-   "in": "Buka pengaturan LE Audio tanpa earbud"
+   "en": "Off opens the LE Audio broadcast settings without earbuds connected",
+   "es": "Desactivado abre los ajustes de LE Audio sin auriculares",
+   "in": "Mati membuka pengaturan LE Audio tanpa earbud",
+   "ja": "オフにすると、イヤホンを接続しなくてもLE Audioブロードキャストの設定を開けます"
   },
   "extraFalse": null,
   "extraReset": null
@@ -85,12 +95,14 @@
   "title": {
    "en": "New physical keyboard settings",
    "es": "Nuevos ajustes de teclado físico",
-   "in": "Pengaturan keyboard fisik baru"
+   "in": "Pengaturan keyboard fisik baru",
+   "ja": "新しい物理キーボード設定"
   },
   "desc": {
    "en": "For controllers/keyboards over USB or Bluetooth",
    "es": "Para teclados por USB o Bluetooth",
-   "in": "Untuk keyboard via USB atau Bluetooth"
+   "in": "Untuk keyboard via USB atau Bluetooth",
+   "ja": "USBやBluetoothで接続したコントローラー、キーボード用"
   },
   "extraFalse": null,
   "extraReset": null
@@ -101,12 +113,14 @@
   "title": {
    "en": "Trackpad settings",
    "es": "Ajustes de trackpad",
-   "in": "Pengaturan trackpad"
+   "in": "Pengaturan trackpad",
+   "ja": "トラックパッド設定"
   },
   "desc": {
    "en": "Trackpad speed and gesture settings",
    "es": "Velocidad y gestos del trackpad",
-   "in": "Kecepatan dan gestur trackpad"
+   "in": "Kecepatan dan gestur trackpad",
+   "ja": "トラックパッドの速度とジェスチャーの設定"
   },
   "extraFalse": null,
   "extraReset": null
@@ -117,12 +131,14 @@
   "title": {
    "en": "Keyboard modifier keys",
    "es": "Teclas modificadoras",
-   "in": "Tombol pengubah keyboard"
+   "in": "Tombol pengubah keyboard",
+   "ja": "キーボードの修飾キー"
   },
   "desc": {
    "en": "Remap Ctrl / Alt / Meta on hardware keyboards",
    "es": "Reasigna Ctrl / Alt / Meta",
-   "in": "Petakan ulang Ctrl / Alt / Meta"
+   "in": "Petakan ulang Ctrl / Alt / Meta",
+   "ja": "物理キーボードのCtrl / Alt / Metaを割り当て直します"
   },
   "extraFalse": null,
   "extraReset": null
@@ -133,12 +149,14 @@
   "title": {
    "en": "Settings SPA pages",
    "es": "Páginas SPA de Ajustes",
-   "in": "Halaman SPA Pengaturan"
+   "in": "Halaman SPA Pengaturan",
+   "ja": "設定のSPAページ"
   },
   "desc": {
    "en": "Newer AOSP app-info pages (may look different on HyperOS)",
    "es": "Páginas de info de apps más nuevas",
-   "in": "Halaman info aplikasi AOSP baru"
+   "in": "Halaman info aplikasi AOSP baru",
+   "ja": "AOSPの新しいアプリ情報ページ（HyperOSでは見た目が異なる場合があります）"
   },
   "extraFalse": null,
   "extraReset": null
@@ -147,14 +165,16 @@
   "flag": "settings_hide_second_layer_page_navigate_up_button_in_two_pane",
   "default": true,
   "title": {
-   "en": "Two-pane settings back button",
-   "es": "Botón atrás en ajustes de dos paneles",
-   "in": "Tombol kembali pengaturan dua panel"
+   "en": "Hide the back button in two-pane settings",
+   "es": "Ocultar el botón atrás en ajustes de dos paneles",
+   "in": "Sembunyikan tombol kembali di pengaturan dua panel",
+   "ja": "2ペイン設定で戻るボタンを隠す"
   },
   "desc": {
    "en": "Tablets and foldables only",
    "es": "Solo tabletas y plegables",
-   "in": "Hanya tablet dan lipat"
+   "in": "Hanya tablet dan lipat",
+   "ja": "タブレットと折りたたみ機種のみ"
   },
   "extraFalse": null,
   "extraReset": null
@@ -165,12 +185,14 @@
   "title": {
    "en": "Remote credential validation",
    "es": "Validación remota de credenciales",
-   "in": "Validasi kredensial jarak jauh"
+   "in": "Validasi kredensial jarak jauh",
+   "ja": "リモート認証情報の検証"
   },
   "desc": {
    "en": "Check another device's lock screen during setup",
    "es": "Verifica el bloqueo de otro dispositivo",
-   "in": "Cek kunci layar perangkat lain"
+   "in": "Cek kunci layar perangkat lain",
+   "ja": "セットアップ時に別の端末の画面ロックを確認します"
   },
   "extraFalse": null,
   "extraReset": null

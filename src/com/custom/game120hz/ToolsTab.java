@@ -78,7 +78,7 @@ final class ToolsTab {
         section(R.string.features_hyperos);
         root.addView(Tabs.grid(a, 2,
             link(R.drawable.ui_eye, UiHelper.COL_PRIMARY, R.string.tools_hidden_short, v -> showHidden()),
-            link(R.drawable.ui_trash, UiHelper.COL_ERROR, R.string.debloat_title, v -> showDebloater(Debloat.SAFE)),
+            link(R.drawable.ui_trash, UiHelper.COL_ERROR, R.string.debloat_title, v -> new DebloatPage(a, this).open()),
             link(R.drawable.ui_terminal, UiHelper.COL_TEAL, R.string.tools_adb_short, v -> {
                 LinearLayout box = new LinearLayout(a);
                 box.setOrientation(LinearLayout.VERTICAL);
@@ -446,143 +446,8 @@ final class ToolsTab {
 
     // ---------------------------------------------------------------- debloater
 
-    private void showDebloater(String tab) {
-        List<Debloat.Pkg> pkgs = Debloat.catalog(a);
-        if (!Shell.ready(a)) {
-            renderDebloater(pkgs, tab, false);
-            return;
-        }
-        Shell.exec(a, Debloat.STATUS_CMD, r -> {
-            if (r.ok()) Debloat.applyStatus(pkgs, r.out);
-            lastDebloat = pkgs;
-            renderDebloater(pkgs, tab, r.ok());
-        });
-    }
-
-    private void renderDebloater(List<Debloat.Pkg> pkgs, String tab, boolean haveStatus) {
-        final Subpages.Handle[] h = new Subpages.Handle[1];
-        LinearLayout c = new LinearLayout(a);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.addView(UiHelper.text(a, s(R.string.debloat_title), 20, UiHelper.COL_TEXT, UiHelper.TF_BOLD));
-        TextView b = UiHelper.text(a, s(haveStatus ? R.string.debloat_body : R.string.debloat_body_noadb), 12.5f,
-            haveStatus ? UiHelper.COL_MUTED : UiHelper.COL_WARN, UiHelper.TF_REGULAR);
-        b.setLineSpacing(dp(3), 1f);
-        b.setPadding(0, dp(6), 0, dp(12));
-        c.addView(b);
-
-        String[] tabs = {Debloat.SAFE, Debloat.ADVANCED, Debloat.PROTECTED, "removed"};
-        int[] names = {R.string.debloat_safe, R.string.debloat_advanced, R.string.debloat_protected, R.string.debloat_removed};
-        LinearLayout seg = new LinearLayout(a);
-        seg.setBackground(UiHelper.pillBg(a, UiHelper.alpha(0xFF000000, UiHelper.LIGHT ? 0.05f : 0.28f), UiHelper.COL_OUTLINE, 16));
-        seg.setPadding(dp(4), dp(4), dp(4), dp(4));
-        for (int i = 0; i < tabs.length; i++) {
-            final String t = tabs[i];
-            boolean on = t.equals(tab);
-            TextView o = UiHelper.text(a, s(names[i]), 12, on ? UiHelper.COL_ON_PRIMARY : UiHelper.COL_MUTED, UiHelper.TF_BOLD);
-            o.setGravity(Gravity.CENTER);
-            o.setSingleLine(true);
-            o.setBackground(on ? UiHelper.gradientBg(a, 12, UiHelper.COL_FILL, UiHelper.COL_FILL_2) : UiHelper.ripple(a, null, 12));
-            o.setOnClickListener(v -> { h[0].dismiss(); renderDebloater(pkgs, t, haveStatus); });
-            seg.addView(o, new LinearLayout.LayoutParams(0, dp(36), 1f));
-        }
-        c.addView(seg, UiHelper.matchWrap(a, 0));
-
-        LinearLayout list = UiHelper.card(a);
-        list.setPadding(dp(12), dp(2), dp(12), dp(2));
-        int shown = 0;
-        for (Debloat.Pkg p : pkgs) {
-            boolean removedTab = "removed".equals(tab);
-            if (removedTab ? (p.state != Debloat.DISABLED && p.state != Debloat.REMOVED) : !p.tier.equals(tab)) continue;
-            if (haveStatus && p.state == Debloat.ABSENT) continue;
-            if (shown++ > 0) list.addView(UiHelper.divider(a, 0));
-            list.addView(debloatRow(p, h));
-        }
-        if (shown == 0) {
-            TextView e = UiHelper.text(a, s("removed".equals(tab) ? R.string.debloat_none_removed : R.string.debloat_none_here),
-                13, UiHelper.COL_DIM, UiHelper.TF_REGULAR);
-            e.setPadding(dp(6), dp(16), dp(6), dp(16));
-            list.addView(e);
-        }
-        c.addView(list);
-
-        if (haveStatus) {
-            View backup = Plus.debloatRow(a, h);
-            if (backup != null) c.addView(backup);
-        }
-        TextView close = UiHelper.button(a, s(R.string.dlg_close), 0, false, v -> h[0].dismiss());
-        ((LinearLayout.LayoutParams) close.getLayoutParams()).topMargin = dp(14);
-        c.addView(close);
-        h[0] = Subpages.page(a, c);
-        h[0].show();
-    }
-
-    private View debloatRow(Debloat.Pkg p, Subpages.Handle[] h) {
-        LinearLayout row = new LinearLayout(a);
-        row.setOrientation(LinearLayout.VERTICAL);
-        row.setPadding(dp(4), dp(12), dp(4), dp(12));
-        LinearLayout top = new LinearLayout(a);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView n = UiHelper.text(a, p.name, 15, UiHelper.COL_TEXT, UiHelper.TF_MEDIUM);
-        top.addView(n, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        int[] st = stateLabel(p.state);
-        if (st != null) top.addView(Tabs.chip(a, s(st[0]), st[1]));
-        row.addView(top);
-        TextView pk = UiHelper.text(a, p.pkg, 11.5f, UiHelper.COL_DIM, Typeface.MONOSPACE);
-        pk.setPadding(0, dp(3), 0, 0);
-        row.addView(pk);
-        TextView note = UiHelper.text(a, p.note, 12.5f, Debloat.isProtected(p) ? UiHelper.COL_ERROR : UiHelper.COL_MUTED, UiHelper.TF_REGULAR);
-        note.setPadding(0, dp(5), 0, 0);
-        row.addView(note);
-        LinearLayout act = new LinearLayout(a);
-        act.setPadding(0, dp(10), 0, 0);
-        Runnable refresh = () -> { h[0].dismiss(); showDebloater(p.state == Debloat.REMOVED || p.state == Debloat.DISABLED ? "removed" : p.tier); };
-        if (p.state == Debloat.DISABLED || p.state == Debloat.REMOVED) {
-            act.addView(Tabs.smallButton(a, s(R.string.debloat_restore), UiHelper.COL_TEAL, true,
-                v -> runOrCopy(p.name, Debloat.restoreCmd(p.pkg), false, r -> refresh.run())));
-        } else if (Debloat.isProtected(p)) {
-            act.addView(Tabs.smallButton(a, s(R.string.debloat_disable), UiHelper.COL_ERROR, false, v -> confirmProtected(p, refresh)));
-        } else {
-            act.addView(Tabs.smallButton(a, s(R.string.debloat_disable), UiHelper.COL_WARN, false, v -> confirm(p, false, refresh)));
-            act.addView(Tabs.smallButton(a, s(R.string.debloat_uninstall), UiHelper.COL_ERROR, false, v -> confirm(p, true, refresh)));
-        }
-        row.addView(act);
-        return row;
-    }
-
-    private static int[] stateLabel(int state) {
-        switch (state) {
-            case Debloat.ENABLED: return new int[]{R.string.debloat_state_on, UiHelper.COL_MUTED};
-            case Debloat.DISABLED: return new int[]{R.string.debloat_state_disabled, UiHelper.COL_WARN};
-            case Debloat.REMOVED: return new int[]{R.string.debloat_state_removed, UiHelper.COL_ERROR};
-            default: return null;
-        }
-    }
-
-    private void confirm(Debloat.Pkg p, boolean uninstall, Runnable after) {
-        final Dialog[] h = new Dialog[1];
-        LinearLayout c = new LinearLayout(a);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.addView(UiHelper.text(a, s(uninstall ? R.string.debloat_confirm_uninstall : R.string.debloat_confirm_disable, p.name),
-            18, UiHelper.COL_TEXT, UiHelper.TF_BOLD));
-        TextView b = UiHelper.text(a, p.note + "\n\n" + s(R.string.debloat_reversible), 13.5f, UiHelper.COL_MUTED, UiHelper.TF_REGULAR);
-        b.setLineSpacing(dp(3), 1f);
-        b.setPadding(0, dp(10), 0, dp(12));
-        c.addView(b);
-        String cmd = uninstall ? Debloat.uninstallCmd(p.pkg) : Debloat.disableCmd(p.pkg);
-        c.addView(codeBlock(a, cmd));
-        TextView go = UiHelper.button(a, s(uninstall ? R.string.debloat_uninstall : R.string.debloat_disable),
-            R.drawable.ui_trash, true, v -> { h[0].dismiss(); runOrCopy(p.name, cmd, false, r -> after.run()); });
-        ((LinearLayout.LayoutParams) go.getLayoutParams()).topMargin = dp(16);
-        c.addView(go);
-        TextView cancel = UiHelper.button(a, s(R.string.dlg_cancel), 0, false, v -> h[0].dismiss());
-        ((LinearLayout.LayoutParams) cancel.getLayoutParams()).topMargin = dp(8);
-        c.addView(cancel);
-        h[0] = UiHelper.sheet(a, c);
-        h[0].show();
-    }
-
     /** Protected packages: explain the exact impact, require a tick, and only ever disable (never uninstall). */
-    private void confirmProtected(Debloat.Pkg p, Runnable after) {
+    void confirmProtected(Debloat.Pkg p, Runnable after) {
         final Dialog[] h = new Dialog[1];
         LinearLayout c = new LinearLayout(a);
         c.setOrientation(LinearLayout.VERTICAL);
@@ -691,19 +556,30 @@ final class ToolsTab {
             .show();
     }
 
+    /** The page opens at once: an answer that comes later must not open over another tab. */
     private void showFlags() {
+        LinearLayout c = new LinearLayout(a);
+        c.setOrientation(LinearLayout.VERTICAL);
+        Subpages.Handle h = Subpages.page(a, c);
+        loadFlags(c, h);
+        h.show();
+    }
+
+    private void loadFlags(LinearLayout c, Subpages.Handle h) {
         List<Catalog.Flag> flags = Catalog.flags(a);
-        if (!Shell.ready(a)) { renderFlags(flags, false); return; }
+        if (!Shell.ready(a)) { renderFlags(c, h, flags, false); return; }
+        if (c.getChildCount() == 0) {
+            c.addView(UiHelper.text(a, s(R.string.flags_title), 20, UiHelper.COL_TEXT, UiHelper.TF_BOLD));
+            c.addView(UiHelper.text(a, s(R.string.adb_running), 12.5f, UiHelper.COL_MUTED, UiHelper.TF_REGULAR), UiHelper.matchWrap(a, 6));
+        }
         Shell.exec(a, Catalog.flagsReadCmd(flags), r -> {
             Catalog.applyFlagValues(flags, r.out);
-            renderFlags(flags, true);
+            renderFlags(c, h, flags, true);
         });
     }
 
-    private void renderFlags(List<Catalog.Flag> flags, boolean live) {
-        final Subpages.Handle[] h = new Subpages.Handle[1];
-        LinearLayout c = new LinearLayout(a);
-        c.setOrientation(LinearLayout.VERTICAL);
+    private void renderFlags(LinearLayout c, Subpages.Handle h, List<Catalog.Flag> flags, boolean live) {
+        c.removeAllViews();
         c.addView(UiHelper.text(a, s(R.string.flags_title), 20, UiHelper.COL_TEXT, UiHelper.TF_BOLD));
         TextView b = UiHelper.text(a, s(live ? R.string.flags_body : R.string.flags_body_noadb), 12.5f,
             live ? UiHelper.COL_MUTED : UiHelper.COL_WARN, UiHelper.TF_REGULAR);
@@ -732,8 +608,11 @@ final class ToolsTab {
             sw.setChecked(f.effective());
             sw.setOnCheckedChangeListener((x, on) -> {
                 if (!Shell.ready(a)) { x.setChecked(!on); showCopySheet(a, f.title, f.setCmd(on)); return; }
-                Shell.exec(a, f.setCmd(on), r -> Toast.makeText(a, r.ok() ? s(R.string.flags_set, f.flag, String.valueOf(on))
-                    : s(R.string.adb_failed, r.out.trim()), Toast.LENGTH_SHORT).show());
+                Shell.exec(a, f.setCmd(on), r -> {
+                    Toast.makeText(a, r.ok() ? s(R.string.flags_set, f.flag, String.valueOf(on))
+                        : s(R.string.adb_failed, r.out.trim()), Toast.LENGTH_SHORT).show();
+                    loadFlags(c, h);   // what the phone says now: the switch, "default" and Reset
+                });
             });
             top.addView(sw);
             box.addView(top);
@@ -743,7 +622,7 @@ final class ToolsTab {
             box.addView(d);
             if (f.current != null) {
                 TextView reset = Tabs.smallButton(a, s(R.string.tweak_reset), UiHelper.COL_MUTED, false,
-                    v -> runOrCopy(f.title, f.resetCmd(), false, r -> { h[0].dismiss(); showFlags(); }));
+                    v -> runOrCopy(f.title, f.resetCmd(), false, r -> loadFlags(c, h)));
                 ((LinearLayout.LayoutParams) reset.getLayoutParams()).topMargin = dp(8);
                 box.addView(reset);
             }
@@ -754,11 +633,9 @@ final class ToolsTab {
         note.setPadding(dp(4), dp(10), dp(4), 0);
         note.setLineSpacing(dp(2), 1f);
         c.addView(note);
-        TextView close = UiHelper.button(a, s(R.string.dlg_close), 0, false, v -> h[0].dismiss());
+        TextView close = UiHelper.button(a, s(R.string.dlg_close), 0, false, v -> h.dismiss());
         ((LinearLayout.LayoutParams) close.getLayoutParams()).topMargin = dp(14);
         c.addView(close);
-        h[0] = Subpages.page(a, c);
-        h[0].show();
     }
 
     // ---------------------------------------------------------------- device check
@@ -796,6 +673,7 @@ final class ToolsTab {
 
     private void runDeviceCheck(LinearLayout slot, View again) {
         cancelCheck();   // one run at a time
+        a.cancelApplyCheck();
         again.setVisibility(View.GONE);
         CheckRun run = new CheckRun(slot, again);
         List<Item> results = run.results;
@@ -804,8 +682,8 @@ final class ToolsTab {
         int sys = FpsApplier.getSystemRefreshSetting(a), max = FpsApplier.getMaxSupportedFps(a);
         results.add(new Item(G_SETUP, sys <= 0 || sys >= max, false, s(R.string.chk_display),
             sys > 0 ? s(R.string.chk_display_val, sys, max) : s(R.string.dev_unknown)));
-        boolean pk = FpsApplier.isPowerKeeperInstalled(a);
-        results.add(new Item(G_SETUP, pk, false, "PowerKeeper", s(pk ? R.string.dev_found : R.string.chk_pk_missing)));
+        boolean pk = FpsApplier.isSupported(a);
+        results.add(new Item(G_SETUP, pk, false, Backend.other(a) != null ? Backend.other(a).label : "PowerKeeper", s(pk ? R.string.dev_found : R.string.chk_pk_missing)));
         boolean unr = UiHelper.isBatteryUnrestricted(a);
         results.add(new Item(G_SETUP, unr, true, s(R.string.chk_battery_restrict), s(unr ? R.string.chk_unrestricted : R.string.chk_restricted)));
         boolean saver = FpsApplier.isBatterySaverOn(a);
@@ -857,10 +735,27 @@ final class ToolsTab {
 
     private void restoreRate() {
         setWindowRate(0);
+        FpsApplier.endTest(a);
         FpsApplier.apply120Hz(a, FpsApplier.loadPackages(a));   // put the user's real selection back
     }
 
-    private void setWindowRate(int fps) {
+    private CheckRun paused;
+
+    /** Nothing can be measured while the app is not visible: stop, and start over in {@link #onResume}. */
+    void onPause() {
+        paused = checkRun;
+        cancelCheck();
+    }
+
+    void onResume() {
+        bindShellCard();   // installing Shizuku sends no signal
+        CheckRun run = paused;
+        paused = null;
+        if (run != null && run.slot.isAttachedToWindow()) runDeviceCheck(run.slot, run.again);
+    }
+
+    private void setWindowRate(int target) {
+        int fps = Backend.windowRate(a, target);
         try {
             android.view.WindowManager.LayoutParams lp = a.getWindow().getAttributes();
             lp.preferredDisplayModeId = 0;
@@ -976,7 +871,7 @@ final class ToolsTab {
                 java.util.Arrays.sort(sorted);
                 measured = 1e9f / sorted[n / 2];
             }
-            boolean ok = hz >= fps - 1 && measured >= fps * 0.93f;
+            boolean ok = !Backend.refused(a) && !Backend.ignored(a, fps, hz) && hz >= fps - 1 && measured >= fps * 0.93f;
             results.add(new Item(G_SWEEP, ok, fps > 120, s(R.string.chk_sweep, fps),
                 String.format(Locale.US, "%d Hz · %.1f FPS", hz, measured)));
             sweepLog.append(String.format(Locale.US, "%dHz → display %dHz, measured %.1f FPS%n", fps, hz, measured));

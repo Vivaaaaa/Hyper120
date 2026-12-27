@@ -6,6 +6,7 @@ on:
 
 permissions:
   issues: write
+  contents: read
 
 # one run per issue at a time, so two runs can never both see "no reply yet"
 concurrency:
@@ -45,13 +46,47 @@ jobs:
               await github.rest.issues.update({ owner, repo, issue_number, state: "closed", state_reason });
             };
 
+            // "Does not work - <game>", one sentence, and a screenshot that links to the page about it.
+            // Games, pages and pictures come from .github/stuck-replies.json (made with the website pages).
+            const stuckReply = async () => {
+              const { data: file } = await github.rest.repos.getContent({ owner, repo, path: ".github/stuck-replies.json" });
+              const known = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+              const body = issue.body || "";
+              const pkg = (body.match(/\(`([A-Za-z0-9_.]+)` v/) || [])[1];
+              const game = Object.hasOwn(known.games, pkg || "") ? known.games[pkg] : null;
+              // a typed name is never repeated as is: no links, mentions or formatting
+              const typed = title.replace(/^\[Game\]\s*/i, "").replace(/\s+-\s+Stuck at.*$/i, "").replace(/[^\p{L}\p{N} :.'’-]/gu, "").replace(/[.:]+(?=\S)/g, " ").trim().slice(0, 50);
+              const name = game?.name || typed || "this game";
+              // older apps wrote these lines in the phone's language, with its own digits
+              const plain = body.replace(/[\u0660-\u0669\u06f0-\u06f9\u0966-\u096f]/g, (d) => String(d.charCodeAt(0) - (d >= "\u0966" ? 0x966 : d >= "\u06f0" ? 0x6f0 : 0x660)));
+              const asked = plain.match(/^[^\n]{2,30} \u2022 [^\n]*?(\d+) Hz\s*$/m);
+              const unticked = /^(Unselected|Sin seleccionar|Tidak dipilih|Desmarcado|Hindi napili|Chưa chọn|未選択|नहीं चुना)( |\s*$)/m;
+              let text = "Something on the phone or in the game is still holding it at 60. Go through the five things that can do it:";
+              let page = known.pages.stuck;
+              if (game?.cap === 60) {
+                text = `${name} limits itself to 60 FPS, so Hyper120 can't raise it. You can look up other games here:`;
+                page = known.pages.limits;
+              } else if (unticked.test(body)) {
+                text = "Your report says the game isn't ticked in Hyper120. Tick it, tap Apply and try a match again. Still at 60? Check these:";
+              } else if (asked && Number(asked[1]) <= 60) {
+                text = `Your report says Hyper120 was asking for ${Number(asked[1])} Hz. Pick 90 or 120, tap Apply and try a match again. Still at 60? Check these:`;
+              } else if (game?.page) {
+                text = game.text;
+                page = known.pages[game.page];
+              }
+              return `**Does not work - ${name}**\n\n${text}\n${page.url}\n\n[![${page.alt}](${page.shot})](${page.url})`;
+            };
+
+            // The answer picked in the compatibility form, or "" for reports the app wrote.
+            const picked = (text) => ((text || "").replace(/\r/g, "").match(/^### What happened in the Hyper120 test\?\s*\n+(.+)$/m) || ["", ""])[1].trim();
+
             // Same person, same report again: close it quietly, the first one already got the reply.
             if (/^\[(App|Game|Compatibility)\]\s*\S/i.test(title) && !/<Device Model>/i.test(title)) {   // an untouched form title says nothing
               const same = (t) => (t || "").trim().replace(/\s+/g, " ").toLowerCase();
               const { data } = await github.rest.issues.listForRepo({
                 owner, repo, creator: issue.user.login, state: "all", sort: "created", direction: "desc", per_page: 100,
               });
-              if (data.some((i) => !i.pull_request && i.number < issue_number && same(i.title) === same(title))) {
+              if (data.some((i) => !i.pull_request && i.number < issue_number && same(i.title) === same(title) && picked(i.body) === picked(issue.body))) {
                 await addLabels(["duplicate"]);
                 await closeIssue("not_planned");
                 return;
@@ -67,17 +102,25 @@ jobs:
               return;
             }
 
-            if (/PowerKeeper missing/i.test(title)) {
+            if (/PowerKeeper missing/i.test(title) && !/Method:/.test(issue.body || "")) {
               await addLabels(["unsupported-device"]);
               await closeIssue(
                 "not_planned",
-                "Thanks for trying Hyper120! Your device does not have **Xiaomi PowerKeeper**, which Hyper120 requires. Only Xiaomi / Redmi / POCO phones running MIUI or HyperOS are supported."
+                "Thanks for trying Hyper120! This phone isn't supported yet. Xiaomi, Redmi and POCO work best, and support for other brands is new: please try the latest version and report again if Home shows an \"Experimental\" card."
               );
               return;
             }
 
             if (/^\[Game\]/i.test(title)) {
               const labels = ["game"];
+              if (/Works (above|at upto)/i.test(title) && /^- Override refused:/m.test(issue.body || "")) {   // the phone reached it without Hyper120
+                labels.push("brand-refused");
+                await addLabels(labels);
+                if (!(await answered())) {
+                  await github.rest.issues.createComment({ owner, repo, issue_number, body: "Thanks for testing! Your phone turned down Hyper120's request, so the speed you saw came from the phone itself. Please update to the latest version and try again. If it's still refused, send a new report: it now shows the exact reason.\n\n" + MARK });
+                }
+                return;
+              }
               if (/Works (above|at upto)/i.test(title)) {
                 labels.push("works");
                 await addLabels(labels);
@@ -87,16 +130,22 @@ jobs:
                 );
                 return;
               }
-              if (/Stuck at 60/i.test(title)) {
-                labels.push("stuck-60");
-              }
+              const stuck = Number((title.match(/Stuck at (\d+)/i) || [])[1] || 999) <= 60;   // "Stuck at 120" is not held at 60
+              if (stuck) labels.push("stuck-60");
               await addLabels(labels);
+              if (stuck && !(await answered())) {
+                await github.rest.issues.createComment({ owner, repo, issue_number, body: (await stuckReply()) + "\n\n" + MARK });
+              }
               return;
             }
 
             if (/^\[Compatibility\]/i.test(title)) {
               const labels = ["compatibility"];
-              if (/\b(Works|Working)\b/i.test(title) && !/Not Working|Apply check/i.test(title)) {
+              // The form's own answer decides; a title only counts in the exact words the app writes.
+              const works = picked(issue.body)
+                ? /^The test reached/i.test(picked(issue.body)) && !/\b(not|never|only|stuck|clamped)\b|n['’]t\b/i.test(title)
+                : / - Works \(\d+ FPS\)$/i.test(title);
+              if (works) {
                 labels.push("works");
                 await addLabels(labels);
                 await closeIssue(

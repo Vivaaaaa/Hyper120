@@ -12,8 +12,8 @@ android {
         applicationId = "com.custom.game120hz"
         minSdk = 26
         targetSdk = 36
-        versionCode = 27
-        versionName = "5.1"
+        versionCode = 31
+        versionName = "5.3.2"
     }
 
     flavorDimensions += "store"
@@ -48,7 +48,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     lint {
-        disable += setOf("MissingTranslation", "ExtraTranslation")
+        disable += "ExtraTranslation"
         checkReleaseBuilds = false
     }
     testOptions {

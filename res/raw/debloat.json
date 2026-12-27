@@ -8,7 +8,8 @@
    "note": {
     "en": "System ads daemon",
     "es": "Demonio de anuncios del sistema",
-    "in": "Daemon iklan sistem"
+    "in": "Daemon iklan sistem",
+    "ja": "システム広告の常駐サービス"
    }
   },
   {
@@ -18,7 +19,8 @@
    "note": {
     "en": "Usage and ad analytics",
     "es": "Analítica de uso y anuncios",
-    "in": "Analitik penggunaan dan iklan"
+    "in": "Analitik penggunaan dan iklan",
+    "ja": "利用状況と広告の分析"
    }
   },
   {
@@ -28,7 +30,8 @@
    "note": {
     "en": "Background telemetry",
     "es": "Telemetría en segundo plano",
-    "in": "Telemetri latar belakang"
+    "in": "Telemetri latar belakang",
+    "ja": "バックグラウンドのテレメトリ"
    }
   },
   {
@@ -38,7 +41,8 @@
    "note": {
     "en": "Feedback app",
     "es": "App de comentarios",
-    "in": "Aplikasi masukan"
+    "in": "Aplikasi masukan",
+    "ja": "フィードバックアプリ"
    }
   },
   {
@@ -48,7 +52,8 @@
    "note": {
     "en": "Bug report uploader",
     "es": "Subidor de informes de errores",
-    "in": "Pengunggah laporan bug"
+    "in": "Pengunggah laporan bug",
+    "ja": "バグレポートの送信"
    }
   },
   {
@@ -58,7 +63,8 @@
    "note": {
     "en": "Xiaomi app store (Global)",
     "es": "Tienda de apps de Xiaomi",
-    "in": "Toko aplikasi Xiaomi"
+    "in": "Toko aplikasi Xiaomi",
+    "ja": "Xiaomiのアプリストア（グローバル版）"
    }
   },
   {
@@ -68,7 +74,8 @@
    "note": {
     "en": "Game centre with ad recommendations",
     "es": "Centro de juegos con anuncios",
-    "in": "Pusat game dengan rekomendasi iklan"
+    "in": "Pusat game dengan rekomendasi iklan",
+    "ja": "広告のおすすめが出るゲームセンター"
    }
   },
   {
@@ -78,7 +85,8 @@
    "note": {
     "en": "Left home screen page, if unused",
     "es": "Página izquierda, si no la usas",
-    "in": "Halaman kiri, jika tidak dipakai"
+    "in": "Halaman kiri, jika tidak dipakai",
+    "ja": "ホーム画面の左ページ（使っていない場合）"
    }
   },
   {
@@ -88,7 +96,8 @@
    "note": {
     "en": "If you use Chrome or Brave",
     "es": "Si usas Chrome o Brave",
-    "in": "Jika memakai Chrome atau Brave"
+    "in": "Jika memakai Chrome atau Brave",
+    "ja": "ChromeやBraveを使っている場合"
    }
   },
   {
@@ -98,7 +107,8 @@
    "note": {
     "en": "Ad-heavy music player",
     "es": "Reproductor con muchos anuncios",
-    "in": "Pemutar musik penuh iklan"
+    "in": "Pemutar musik penuh iklan",
+    "ja": "広告の多い音楽プレーヤー"
    }
   },
   {
@@ -108,7 +118,8 @@
    "note": {
     "en": "Ad-heavy video player",
     "es": "Reproductor de vídeo con anuncios",
-    "in": "Pemutar video penuh iklan"
+    "in": "Pemutar video penuh iklan",
+    "ja": "広告の多い動画プレーヤー"
    }
   },
   {
@@ -118,7 +129,8 @@
    "note": {
     "en": "Caller lookup",
     "es": "Identificación de llamadas",
-    "in": "Pencarian penelepon"
+    "in": "Pencarian penelepon",
+    "ja": "発信者情報の検索"
    }
   },
   {
@@ -128,7 +140,8 @@
    "note": {
     "en": "Quick Apps framework",
     "es": "Marco de Quick Apps",
-    "in": "Kerangka Quick Apps"
+    "in": "Kerangka Quick Apps",
+    "ja": "Quick Appsのフレームワーク"
    }
   },
   {
@@ -138,7 +151,8 @@
    "note": {
     "en": "Quick Apps helper",
     "es": "Asistente de Quick Apps",
-    "in": "Pembantu Quick Apps"
+    "in": "Pembantu Quick Apps",
+    "ja": "Quick Appsの補助アプリ"
    }
   },
   {
@@ -148,7 +162,8 @@
    "note": {
     "en": "Pre-installed Facebook background service",
     "es": "Servicio preinstalado de Facebook",
-    "in": "Layanan Facebook bawaan"
+    "in": "Layanan Facebook bawaan",
+    "ja": "プリインストールされたFacebookの常駐サービス"
    }
   },
   {
@@ -158,7 +173,8 @@
    "note": {
     "en": "Pre-installed Facebook installer",
     "es": "Instalador preinstalado de Facebook",
-    "in": "Penginstal Facebook bawaan"
+    "in": "Penginstal Facebook bawaan",
+    "ja": "プリインストールされたFacebookのインストーラー"
    }
   },
   {
@@ -168,7 +184,8 @@
    "note": {
     "en": "Pre-installed Facebook updater",
     "es": "Actualizador preinstalado de Facebook",
-    "in": "Pembaru Facebook bawaan"
+    "in": "Pembaru Facebook bawaan",
+    "ja": "プリインストールされたFacebookのアップデーター"
    }
   },
   {
@@ -178,7 +195,8 @@
    "note": {
     "en": "Breaks Mi Cloud and Find Device",
     "es": "Rompe Mi Cloud y Buscar dispositivo",
-    "in": "Merusak Mi Cloud dan Find Device"
+    "in": "Merusak Mi Cloud dan Find Device",
+    "ja": "Mi Cloudと「デバイスを探す」が使えなくなります"
    }
   },
   {
@@ -188,7 +206,8 @@
    "note": {
     "en": "Breaks Xiaomi cloud backups",
     "es": "Rompe las copias en la nube",
-    "in": "Merusak cadangan cloud"
+    "in": "Merusak cadangan cloud",
+    "ja": "Xiaomiのクラウドバックアップが使えなくなります"
    }
   },
   {
@@ -198,7 +217,8 @@
    "note": {
     "en": "Stops contacts/notes sync to Mi Cloud",
     "es": "Detiene la sincronización con Mi Cloud",
-    "in": "Menghentikan sinkronisasi Mi Cloud"
+    "in": "Menghentikan sinkronisasi Mi Cloud",
+    "ja": "連絡先やノートがMi Cloudと同期されなくなります"
    }
   },
   {
@@ -208,7 +228,8 @@
    "note": {
     "en": "File sharing app",
     "es": "App para compartir archivos",
-    "in": "Aplikasi berbagi file"
+    "in": "Aplikasi berbagi file",
+    "ja": "ファイル共有アプリ"
    }
   },
   {
@@ -218,7 +239,8 @@
    "note": {
     "en": "Your notes stay in the app data",
     "es": "Tus notas quedan en los datos",
-    "in": "Catatan tetap di data aplikasi"
+    "in": "Catatan tetap di data aplikasi",
+    "ja": "ノートはアプリのデータに残ります"
    }
   },
   {
@@ -228,7 +250,8 @@
    "note": {
     "en": "Compass app",
     "es": "App de brújula",
-    "in": "Aplikasi kompas"
+    "in": "Aplikasi kompas",
+    "ja": "コンパスアプリ"
    }
   },
   {
@@ -238,7 +261,8 @@
    "note": {
     "en": "Calculator (also in Control Centre)",
     "es": "Calculadora (también en el Centro de control)",
-    "in": "Kalkulator (juga di Pusat Kontrol)"
+    "in": "Kalkulator (juga di Pusat Kontrol)",
+    "ja": "電卓（コントロールセンターでも使用）"
    }
   },
   {
@@ -248,7 +272,8 @@
    "note": {
     "en": "Breaks lock screen and widget weather",
     "es": "Rompe el tiempo en la pantalla de bloqueo",
-    "in": "Merusak cuaca di layar kunci"
+    "in": "Merusak cuaca di layar kunci",
+    "ja": "ロック画面とウィジェットの天気が表示されなくなります"
    }
   },
   {
@@ -258,7 +283,8 @@
    "note": {
     "en": "Breaks Xiaomi store payments",
     "es": "Rompe pagos de la tienda Xiaomi",
-    "in": "Merusak pembayaran toko Xiaomi"
+    "in": "Merusak pembayaran toko Xiaomi",
+    "ja": "Xiaomiストアでの支払いができなくなります"
    }
   },
   {
@@ -268,7 +294,8 @@
    "note": {
     "en": "Breaks Mi Pay",
     "es": "Rompe Mi Pay",
-    "in": "Merusak Mi Pay"
+    "in": "Merusak Mi Pay",
+    "ja": "Mi Payが使えなくなります"
    }
   },
   {
@@ -278,7 +305,8 @@
    "note": {
     "en": "Breaks fingerprint payments in WeChat/Alipay",
     "es": "Rompe pagos con huella en WeChat/Alipay",
-    "in": "Merusak pembayaran sidik jari WeChat/Alipay"
+    "in": "Merusak pembayaran sidik jari WeChat/Alipay",
+    "ja": "WeChat/Alipayの指紋決済が使えなくなります"
    }
   },
   {
@@ -288,7 +316,8 @@
    "note": {
     "en": "Bootloop risk. Also runs Game Turbo, Autostart and permissions",
     "es": "Riesgo de bucle de arranque",
-    "in": "Risiko bootloop"
+    "in": "Risiko bootloop",
+    "ja": "ブートループの危険があります。ゲームターボ、自動起動、権限の管理も担っています"
    }
   },
   {
@@ -298,7 +327,8 @@
    "note": {
     "en": "Breaks the lock screen and wallpaper picker",
     "es": "Rompe la pantalla de bloqueo y fondos",
-    "in": "Merusak layar kunci dan pemilih wallpaper"
+    "in": "Merusak layar kunci dan pemilih wallpaper",
+    "ja": "ロック画面と壁紙の選択が動作しなくなります"
    }
   },
   {
@@ -308,7 +338,8 @@
    "note": {
     "en": "Breaks adaptive refresh rate and the Hyper120 override",
     "es": "Rompe la tasa adaptativa y Hyper120",
-    "in": "Merusak refresh adaptif dan Hyper120"
+    "in": "Merusak refresh adaptif dan Hyper120",
+    "ja": "可変リフレッシュレートとHyper120の機能が動作しなくなります"
    }
   },
   {
@@ -318,7 +349,8 @@
    "note": {
     "en": "Breaks Game Turbo GPU tuning",
     "es": "Rompe el ajuste de GPU de Game Turbo",
-    "in": "Merusak penyetelan GPU Game Turbo"
+    "in": "Merusak penyetelan GPU Game Turbo",
+    "ja": "ゲームターボのGPU調整が動作しなくなります"
    }
   },
   {
@@ -328,7 +360,8 @@
    "note": {
     "en": "Breaks HyperOS push and OTA updates",
     "es": "Rompe las notificaciones push y OTA",
-    "in": "Merusak push dan update OTA"
+    "in": "Merusak push dan update OTA",
+    "ja": "HyperOSのプッシュ通知とOTAアップデートが動作しなくなります"
    }
   },
   {
@@ -338,7 +371,8 @@
    "note": {
     "en": "Bootloop risk",
     "es": "Riesgo de bucle de arranque",
-    "in": "Risiko bootloop"
+    "in": "Risiko bootloop",
+    "ja": "ブートループの危険があります"
    }
   },
   {
@@ -348,7 +382,8 @@
    "note": {
     "en": "Breaks the home screen and gesture navigation",
     "es": "Rompe la pantalla de inicio y gestos",
-    "in": "Merusak layar utama dan navigasi gestur"
+    "in": "Merusak layar utama dan navigasi gestur",
+    "ja": "ホーム画面とジェスチャー操作が動作しなくなります"
    }
   },
   {
@@ -358,7 +393,8 @@
    "note": {
     "en": "Breaks the home screen and gesture navigation",
     "es": "Rompe la pantalla de inicio y gestos",
-    "in": "Merusak layar utama dan navigasi gestur"
+    "in": "Merusak layar utama dan navigasi gestur",
+    "ja": "ホーム画面とジェスチャー操作が動作しなくなります"
    }
   },
   {
@@ -368,7 +404,8 @@
    "note": {
     "en": "Breaks the Bluetooth stack",
     "es": "Rompe el Bluetooth",
-    "in": "Merusak Bluetooth"
+    "in": "Merusak Bluetooth",
+    "ja": "Bluetoothが動作しなくなります"
    }
   }
  ]

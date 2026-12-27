@@ -581,6 +581,31 @@ public class ScreensTest {
         assertEquals(60, FpsApplier.getTargetFps(x));        // rates the phone doesn't offer are ignored
     }
 
+    @Test public void freeFireButtonIsOnlyForItsPlayers() {
+        String title = h.getString(R.string.freefire_title);
+        java.util.ArrayList<View> found = new java.util.ArrayList<>();
+        h.findViewById(android.R.id.content).findViewsWithText(found, title, View.FIND_VIEWS_WITH_TEXT);
+        assertTrue("no Free Fire here", found.isEmpty());
+        android.content.pm.PackageInfo p = new android.content.pm.PackageInfo();
+        p.packageName = "com.dts.freefiremax";
+        org.robolectric.Shadows.shadowOf(h.getPackageManager()).installPackage(p);
+        org.robolectric.util.ReflectionHelpers.callInstanceMethod(h, "updateHealth");
+        h.findViewById(android.R.id.content).findViewsWithText(found, title, View.FIND_VIEWS_WITH_TEXT);
+        assertEquals(1, found.size());
+        View row = found.get(0);
+        while (!row.hasOnClickListeners()) row = (View) row.getParent();
+        row.performClick();
+        assertEquals(HomeActivity.FREE_FIRE_URL, org.robolectric.Shadows.shadowOf(h).getNextStartedActivity().getDataString());
+    }
+
+    @Test @Config(qualifiers = "ar-w400dp-h890dp-xxhdpi") public void reportsStayInEnglish() {
+        assertEquals("Selected \u2022 Configured request: 120 Hz", HomeActivity.english(h).getString(R.string.game_check_selected, 120));
+    }
+
+    @Test @Config(qualifiers = "es-w400dp-h890dp-xxhdpi") public void reportsStayInEnglishInSpanish() {
+        assertEquals("Selected \u2022 Configured request: 120 Hz", HomeActivity.english(h).getString(R.string.game_check_selected, 120));
+    }
+
     @Test public void communityDataLoads() {
         Community.init(h);
         assertNotNull(Community.card(h, "com.dts.freefireth"));

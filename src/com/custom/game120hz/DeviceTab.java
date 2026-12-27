@@ -57,7 +57,7 @@ final class DeviceTab {
         col.addView(code);
         chipRow(col, 12, Tabs.chip(a, DeviceInfo.romName(), UiHelper.COL_PRIMARY),
             Tabs.chip(a, "Android " + Build.VERSION.RELEASE, UiHelper.COL_ACCENT_2));
-        chipRow(col, 6, Tabs.chip(a, DeviceInfo.regionLabel(), UiHelper.COL_TEAL));
+        chipRow(col, 6, Tabs.chip(a, DeviceInfo.regionLabel(a), UiHelper.COL_TEAL));
         hero.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
         // the phone stands behind the card's bottom edge; tap it for the whole catalog
         View art = new PhoneArt(a, Phones.drawingFor(phone, DeviceInfo.marketName(a)));
@@ -79,7 +79,7 @@ final class DeviceTab {
         tRam = Tabs.tile(a, R.drawable.ui_cpu, UiHelper.COL_ACCENT_2, "RAM", "", details);
         tStorage = Tabs.tile(a, R.drawable.ui_layers, 0xFFA78BFA, s(R.string.dev_storage), "", details);
         tSoc = Tabs.tile(a, R.drawable.ui_cpu, 0xFF818CF8, s(R.string.dev_soc), chipName(phone), details);
-        boolean pk = DeviceInfo.version(a, "com.miui.powerkeeper") != null;
+        boolean pk = FpsApplier.isSupported(a);
         if (pk) {   // without PowerKeeper nothing can work, so that comes first
             int up = phone == null ? 0 : phone.optInt("works"), n = phone == null ? 0 : phone.optInt("reports");
             tStack = Tabs.tile(a, R.drawable.ui_flag, n == 0 ? UiHelper.COL_PRIMARY : Phones.reportColor(phone), s(R.string.phones_tile),
@@ -87,14 +87,14 @@ final class DeviceTab {
         } else {
             tStack = Tabs.tile(a, R.drawable.ui_gamepad, UiHelper.COL_WARN, "PowerKeeper", s(R.string.dev_missing), details);
         }
-        int st = Shell.state(a);
-        tShell = Tabs.tile(a, R.drawable.ui_plug, st == Shell.READY ? UiHelper.COL_TEAL : UiHelper.COL_MUTED, "Shizuku",
-            st == Shell.READY ? s(R.string.adb_connected_mode, Shell.mode()) : s(R.string.adb_title_off_short),
+        tShell = Tabs.tile(a, R.drawable.ui_plug, Shell.ready(a) ? UiHelper.COL_TEAL : UiHelper.COL_MUTED, "Shizuku", shellState(),
             v -> { if (Shell.state(a) == Shell.READY) showDetails(); else ToolsTab.showShizukuSetup(a); });
         root.addView(Tabs.grid(a, 2, tDisplay, tBattery, tThermal, tRam, tStorage, tSoc, tStack, tShell));
         refreshLive();
         return root;
     }
+
+    private String shellState() { return Shell.ready(a) ? s(R.string.adb_connected_mode, Shell.mode()) : s(R.string.adb_title_off_short); }
 
     private void chipRow(LinearLayout col, int top, View... chips) {
         LinearLayout row = new LinearLayout(a);
@@ -122,6 +122,7 @@ final class DeviceTab {
 
     private void refreshLive() {
         if (root == null) return;
+        setValue(tShell, shellState());
         float hz = DeviceInfo.activeHz(a);
         List<Integer> rates = DeviceInfo.supportedRates(a);
         int max = rates.isEmpty() ? Math.round(hz) : rates.get(rates.size() - 1);
@@ -158,7 +159,7 @@ final class DeviceTab {
         c.addView(Tabs.section(a, s(R.string.dev_sec_rom)));
         LinearLayout rom = Tabs.kvCard(a);
         Tabs.kv(a, rom, s(R.string.dev_build), DeviceInfo.buildString(), true);
-        Tabs.kv(a, rom, s(R.string.dev_region), DeviceInfo.regionLabel(), false);
+        Tabs.kv(a, rom, s(R.string.dev_region), DeviceInfo.regionLabel(a), false);
         Tabs.kv(a, rom, s(R.string.dev_android), Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")", false);
         Tabs.kv(a, rom, s(R.string.dev_patch), DeviceInfo.securityPatch(), false);
         Tabs.kv(a, rom, s(R.string.dev_codename), DeviceInfo.codename() + " · " + Build.MODEL, false);

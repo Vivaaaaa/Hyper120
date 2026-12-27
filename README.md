@@ -5,6 +5,7 @@
 # Hyper120
 
 **Your games at 90, 120 or 144 Hz on Xiaomi, Redmi and POCO.**<br>
+Experimental on [13 more brands](#other-brands-experimental), including Samsung, OnePlus and Pixel.<br>
 Free and open source. No root, no PC, no ads.
 
 [![Latest release](https://img.shields.io/github/v/release/Rohan-Reyes/Hyper120?label=download&color=38BDF8)](https://github.com/Rohan-Reyes/Hyper120/releases/latest)
@@ -24,11 +25,20 @@ Free and open source. No root, no PC, no ads.
 
 Your screen can do 120 Hz, but HyperOS and MIUI hold many games at **60**, even when the phone is set to 120.
 
-Hyper120 asks PowerKeeper, the system service that sets this limit, to lift it **only for the games you pick**. PowerKeeper stays on, and everything else on your phone works as before.
+Hyper120 asks PowerKeeper, the system service that sets this limit, to lift it **only for the games you pick**. PowerKeeper stays on, and everything else on your phone works as before. Other brands need [a different method](#other-brands-experimental), which is still experimental.
 
 1. **Pick your games.** They are found and ticked for you.
 2. **Tap Apply.** The request is re-sent every 15 seconds while the screen is on, and after a restart.
 3. **See it work.** Check measures the real rate of your screen.
+
+## New in 5.3
+
+- **5.3.2:** about 60 fixes from a full review. Shizuku works after a restart without opening the app, vivo and iQOO rates are really applied, a check no longer passes when the phone ignored the request, and the debloater reads the phone again before it switches anything off
+- **5.3.1:** Japanese, a Free Fire button on Home for its players, a retry when another brand's phone turns a request down, Android's own 60 FPS limit on games lifted even when the screen settings can't be read, and reports that never include the name you gave your phone
+- **First steps beyond Xiaomi:** experimental support for Samsung, OnePlus, Oppo, Realme, Pixel, Nothing, Motorola, Honor, Huawei, Tecno, Infinix, vivo and iQOO. A OnePlus 13 owner [reports it working](https://github.com/Rohan-Reyes/Hyper120/issues/1399) and the vivo method was tested on an iQOO tablet. The other brands have no confirmed result yet, so [please report what happens on yours](https://github.com/Rohan-Reyes/Hyper120/issues/new/choose)
+- **New debloater page:** search, filters, and several apps at once
+- **Safer debloater:** apps your phone is using are locked, and only built-in apps that can be restored are removed. [How it stays safe](#debloater)
+- **Honest check:** a request your phone refused never counts as a pass
 
 ## New in 5.0
 
@@ -73,7 +83,9 @@ Everything from 4.6 is still free. [Full release notes](https://github.com/Rohan
 3. Open **Hyper120** and tap **Apply**. Your games are already ticked.
 4. **Keep it running:** in Hyper120, open **About → App info · Autostart**. Turn on **Autostart** and set **Battery saver** to **No restrictions**. Without this, HyperOS may stop it.
 
-Updating from 4.6? Install over it. Your games and settings stay.
+5. **Not a Xiaomi, Redmi or POCO?** Home shows an "Experimental on this phone" card. If your phone needs a permission, the card asks for it.
+
+Updating from an older version? Install over it. Your games and settings stay.
 
 <details>
 <summary><b>Your phone shows a warning?</b> That is normal for apps outside the Play Store</summary>
@@ -100,13 +112,14 @@ adb shell appops set com.custom.game120hz RUN_ANY_IN_BACKGROUND allow
 
 ## Will it work for you?
 
-You need a **Xiaomi, Redmi or POCO** phone with HyperOS or MIUI, a screen **above 60 Hz**, and a **game that allows it**.
+You need a **Xiaomi, Redmi or POCO** phone with HyperOS or MIUI, a screen **above 60 Hz**, and a **game that allows it**. Other brands are experimental: see the last row.
 
 | Status | Devices |
 |---|---|
 | ✅ **Verified** | Xiaomi 14 (`houji`), HyperOS / Android 16 and 17, China ROM. Tested by me at 60, 90 and 120 Hz |
 | ✅ **Reported working** | Xiaomi 17 (`pudding`, [#1](https://github.com/Rohan-Reyes/Hyper120/issues/1)), Xiaomi 15T Pro, Xiaomi 12T · POCO X8 Pro (`klee`, [#2](https://github.com/Rohan-Reyes/Hyper120/issues/2)), POCO X7 Pro, POCO F7, POCO F6 Pro, POCO X6 Pro 5G, POCO X4 GT · Redmi Note 17 / 17 Pro 5G, Note 15, Note 14 / 14 Pro 5G, Note 10 Pro, Redmi 15 5G, 15C, 14C, 13C, 13x, 10 |
 | ✅ **Expected to work** | Any Xiaomi, Redmi or POCO phone with HyperOS or MIUI and a 90Hz+ screen, including the Xiaomi 15 / 14 / 13 / 12 series (incl. T and Ultra), Redmi K80 / K70 / K60 / K50 and Note 14 / 13 / 12 Pro & Turbo, POCO F / X / M series, and Xiaomi Pad 6 / 7 |
+| 🧪 **Experimental** | Samsung, OnePlus, Oppo, Realme, vivo, iQOO, Pixel, Nothing, Motorola, Honor, Huawei, Tecno, Infinix. One good report from a OnePlus 13, and tested on an iQOO tablet. See [Other brands](#other-brands-experimental) |
 
 <details>
 <summary><b>Community-reported working games & devices</b> (349 reports across 59 games via GitHub Issues)</summary>
@@ -207,6 +220,23 @@ The app marks each known game `UP TO 120`, `90 MAX`, `60 MAX` or `MAY STAY AT 60
 
 Your game or phone is missing? [Tell me how it runs](https://github.com/Rohan-Reyes/Hyper120/issues/new/choose).
 
+## Other brands (experimental)
+
+No root on any of them. Hyper120 picks the method for your phone by itself, and Home shows what it still needs.
+
+| Brand | How it asks for the rate | What you need |
+|---|---|---|
+| **OnePlus, Oppo, Realme** | The phone's own display service, per game | Nothing extra |
+| **vivo, iQOO** | The phone's own refresh-rate service, while the game is open | Usage access or [Shizuku](https://shizuku.rikka.app/), and the background override |
+| **Samsung** | One UI's refresh-rate settings, while the game is open | Shizuku and the background override |
+| **Pixel, Nothing, Motorola, Honor, Huawei, Tecno, Infinix** | Android's refresh-rate settings and game mode with Shizuku, or an invisible one-pixel window without it. Android 15 and later hold many games at 60 FPS, and only Shizuku can lift that | Shizuku, or "display over other apps" and usage access. Also the background override |
+
+- **Your settings come back.** Where Hyper120 changes a phone setting, it saves your value first and puts it back when you leave the game.
+- **A refusal is shown.** If your phone says no, the check says so and never counts it as a pass.
+- **The game still decides its own FPS.** The one-pixel window can only raise the screen's rate.
+
+Tried it? [Tell me your phone model, the game and what Check said](https://github.com/Rohan-Reyes/Hyper120/issues/new/choose), also when it didn't work.
+
 ## Features
 
 **For your games**
@@ -224,13 +254,26 @@ Your game or phone is missing? [Tell me how it runs](https://github.com/Rohan-Re
 
 | | |
 |---|---|
-| **Check** | Measures the rate your screen really reaches at 60, 90 and 120 Hz |
+| **Check** | Measures the rate your screen really reaches, and tells you if your phone refused the request |
 | **Device Check** | Screen, battery and heat in one report, with a measured test |
-| **HyperOS tools** | Hidden settings, activity explorer, reversible debloater, ADB tweaks with reset, and feature flags. Without Shizuku you get the `adb` command to copy |
+| **Debloater** | Remove or disable ads, telemetry and extras, several at once. [How it stays safe](#debloater) |
+| **HyperOS tools** | Hidden settings, activity explorer, ADB tweaks with reset, and feature flags. Without Shizuku you get the `adb` command to copy |
 | **Player reports** | See what others measured on the same game, by phone model |
-| **Tasker and MacroDroid** | Turn on **About → Automation**, then broadcast `com.custom.game120hz.SET` with `rate`, `game`, `background` or `overlay` |
+| **Tasker and MacroDroid** | Turn on **About → Automation**, then send a broadcast to package `com.custom.game120hz`, class `com.custom.game120hz.AutomationReceiver`, with action `com.custom.game120hz.SET` and the extras `rate`, `game`, `background` or `overlay`. Android drops it without the package and class. Example: `adb shell am broadcast -n com.custom.game120hz/.AutomationReceiver -a com.custom.game120hz.SET --ei rate 120` |
 
-Languages: English, Español, Português (Brasil), Bahasa Indonesia, हिन्दी, Tiếng Việt, Filipino.
+Languages: English, Español, Português (Brasil), Bahasa Indonesia, हिन्दी, 日本語, Tiếng Việt, Filipino.
+
+### Debloater
+
+Search the list, filter it by **Safe**, **Advanced** or **Protected**, tick the apps and choose **Remove** or **Disable**. The **Removed** tab brings them back.
+
+- **Only built-in apps can be removed**, because only those can be restored. Others can only be disabled.
+- **Apps in use are locked:** your home screen, keyboard, phone, SMS, browser and accessibility apps.
+- **Security and Find Device are always locked**, because phones can fail to start without them.
+- **It checks afterwards** and names any app your phone refused to change.
+- **Not a Xiaomi, Redmi or POCO?** The list was made for HyperOS, so you only see apps that are the same on every brand.
+
+Without [Shizuku](https://shizuku.rikka.app/) you get the `adb` command to copy.
 
 ## FAQ
 
@@ -269,9 +312,14 @@ The highest your game supports. Choosing 120 for a game that tops out at 90 does
 Untick it. PowerKeeper keeps the last value until it restarts, so to switch back right away pick 60 and tap Apply, or reboot.
 
 **Does it drain my battery?**
-Only ticked games run faster, and only while they're open. PowerKeeper and adaptive refresh stay on for everything else.
+A higher rate uses more battery, but only in the games you tick and only while they're open. On Xiaomi, Redmi and POCO, PowerKeeper and adaptive refresh stay on for everything else. If a game drains too much, long-press it and pick 90.
+
+**I removed an app in 5.1 and it can't be restored. What now?**
+That could happen with apps that aren't built in, such as Notes or Calculator on some phones. You can usually reinstall them from GetApps or Google Play. Since 5.3 such apps can only be disabled.
 
 ## How it works
+
+This is the method for Xiaomi, Redmi and POCO. The others are under [Other brands](#other-brands-experimental).
 
 On HyperOS and MIUI, `com.miui.powerkeeper` (`DisplayFrameSetting`) decides each app's refresh rate when it comes to the foreground. Games it doesn't know are put in `mDefaultGameApp(60)` and capped at 60Hz.
 
@@ -309,7 +357,7 @@ fpsconfig mPrivGames={com.mobile.legends=120, com.garena.game.codm=120, com.moja
 
 ## Build from source
 
-Built with Gradle (JDK 17+, build-tools 36.0.0, `platforms;android-36.1`). Without a release key the APK is signed with a local debug key.
+Built with Gradle (JDK 17+, Python 3, build-tools 36.0.0, `platforms;android-36.1`). Without a release key the APK is signed with a local debug key.
 
 ```bash
 git clone https://github.com/Rohan-Reyes/Hyper120.git
@@ -341,6 +389,39 @@ docs/       README images
 assets/     In-game screenshots
 ```
 
+## Credits
+
+vivo and iQOO support is adapted from [vivo-HighRefresh-NoRoot](https://github.com/AndroPlus-org/vivo-HighRefresh-NoRoot) by AndroPlus, used under the MIT License.
+
+<details>
+<summary>License text</summary>
+
+```
+MIT License
+
+Copyright (c) 2026 AndroPlus
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
 ## Support
 
 Hyper120 is free, open source ([GPL-3.0](LICENSE)) and built by a student in their spare time. If it made your games smoother, even a $1 coffee keeps the updates coming.
@@ -349,4 +430,4 @@ Hyper120 is free, open source ([GPL-3.0](LICENSE)) and built by a student in the
 
 A star, a [bug report or a device result](https://github.com/Rohan-Reyes/Hyper120/issues/new/choose) helps just as much.
 
-<sub>Made by Rohan Reyes · [ATEN Systems](https://aten-systems.site). Not affiliated with Xiaomi.</sub>
+<sub>Made by Rohan Reyes · [ATEN Systems](https://aten-systems.site). Not affiliated with Xiaomi or any other brand named here.</sub>

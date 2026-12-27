@@ -4,16 +4,18 @@
   "title": {
    "en": "Whitelist Hyper120 from background killing",
    "es": "Excluir Hyper120 del cierre en segundo plano",
-   "in": "Kecualikan Hyper120 dari penutupan latar"
+   "in": "Kecualikan Hyper120 dari penutupan latar",
+   "ja": "Hyper120をバックグラウンド終了の対象外にする"
   },
   "desc": {
    "en": "Doze whitelist + RUN_ANY_IN_BACKGROUND",
    "es": "Lista blanca Doze + RUN_ANY_IN_BACKGROUND",
-   "in": "Daftar putih Doze + RUN_ANY_IN_BACKGROUND"
+   "in": "Daftar putih Doze + RUN_ANY_IN_BACKGROUND",
+   "ja": "Dozeのホワイトリスト + RUN_ANY_IN_BACKGROUND"
   },
   "apply": "dumpsys deviceidle whitelist +com.custom.game120hz; appops set com.custom.game120hz RUN_ANY_IN_BACKGROUND allow",
   "restore": "dumpsys deviceidle whitelist -com.custom.game120hz; appops set com.custom.game120hz RUN_ANY_IN_BACKGROUND default",
-  "check": "dumpsys deviceidle whitelist | grep -c com.custom.game120hz",
+  "check": "dumpsys deviceidle whitelist | grep -c com.custom.game120hz; true",
   "kind": "tweak",
   "danger": false
  },
@@ -22,15 +24,17 @@
   "title": {
    "en": "Disable system ads & telemetry",
    "es": "Desactivar anuncios y telemetría",
-   "in": "Nonaktifkan iklan & telemetri sistem"
+   "in": "Nonaktifkan iklan & telemetri sistem",
+   "ja": "システム広告とテレメトリを無効化"
   },
   "desc": {
    "en": "Disables msa, analytics and daemon for user 0",
    "es": "Desactiva msa, analytics y daemon",
-   "in": "Nonaktifkan msa, analytics, dan daemon"
+   "in": "Nonaktifkan msa, analytics, dan daemon",
+   "ja": "ユーザー0のmsa、analytics、daemonを無効化します"
   },
-  "apply": "for p in com.miui.msa.global com.miui.analytics com.miui.daemon; do pm disable-user --user 0 $p; done",
-  "restore": "for p in com.miui.msa.global com.miui.analytics com.miui.daemon; do pm enable $p; done",
+  "apply": "pm disable-user --user 0 com.miui.msa.global; pm disable-user --user 0 com.miui.analytics; pm disable-user --user 0 com.miui.daemon",
+  "restore": "pm enable com.miui.msa.global; pm enable com.miui.analytics; pm enable com.miui.daemon",
   "check": null,
   "kind": "tweak",
   "danger": false
@@ -40,12 +44,14 @@
   "title": {
    "en": "Animation speed 0.5x",
    "es": "Velocidad de animación 0.5x",
-   "in": "Kecepatan animasi 0.5x"
+   "in": "Kecepatan animasi 0.5x",
+   "ja": "アニメーション速度 0.5x"
   },
   "desc": {
    "en": "window, transition and animator scales",
    "es": "escalas de ventana, transición y animador",
-   "in": "skala jendela, transisi, dan animator"
+   "in": "skala jendela, transisi, dan animator",
+   "ja": "ウィンドウ、トランジション、Animatorの再生速度"
   },
   "apply": "settings put global window_animation_scale 0.5; settings put global transition_animation_scale 0.5; settings put global animator_duration_scale 0.5",
   "restore": null,
@@ -58,12 +64,14 @@
   "title": {
    "en": "Animation speed 0.75x",
    "es": "Velocidad de animación 0.75x",
-   "in": "Kecepatan animasi 0.75x"
+   "in": "Kecepatan animasi 0.75x",
+   "ja": "アニメーション速度 0.75x"
   },
   "desc": {
    "en": "window, transition and animator scales",
    "es": "escalas de ventana, transición y animador",
-   "in": "skala jendela, transisi, dan animator"
+   "in": "skala jendela, transisi, dan animator",
+   "ja": "ウィンドウ、トランジション、Animatorの再生速度"
   },
   "apply": "settings put global window_animation_scale 0.75; settings put global transition_animation_scale 0.75; settings put global animator_duration_scale 0.75",
   "restore": null,
@@ -76,12 +84,14 @@
   "title": {
    "en": "Animation speed 1.0x",
    "es": "Velocidad de animación 1.0x",
-   "in": "Kecepatan animasi 1.0x"
+   "in": "Kecepatan animasi 1.0x",
+   "ja": "アニメーション速度 1.0x"
   },
   "desc": {
    "en": "window, transition and animator scales",
    "es": "escalas de ventana, transición y animador",
-   "in": "skala jendela, transisi, dan animator"
+   "in": "skala jendela, transisi, dan animator",
+   "ja": "ウィンドウ、トランジション、Animatorの再生速度"
   },
   "apply": "settings put global window_animation_scale 1.0; settings put global transition_animation_scale 1.0; settings put global animator_duration_scale 1.0",
   "restore": null,
@@ -94,12 +104,14 @@
   "title": {
    "en": "Hide gesture bar",
    "es": "Ocultar barra de gestos",
-   "in": "Sembunyikan bilah gestur"
+   "in": "Sembunyikan bilah gestur",
+   "ja": "ジェスチャーバーを隠す"
   },
   "desc": {
    "en": "Full-screen indicator off; Circle to Search and one-handed mode stop working while hidden",
    "es": "Sin indicador; Circle to Search y modo una mano no funcionan",
-   "in": "Indikator mati; Circle to Search dan mode satu tangan tidak berfungsi"
+   "in": "Indikator mati; Circle to Search dan mode satu tangan tidak berfungsi",
+   "ja": "隠している間は「かこって検索」と片手モードが使えません"
   },
   "apply": "settings put global hide_gesture_line 1",
   "restore": "settings put global hide_gesture_line 0",
@@ -112,12 +124,14 @@
   "title": {
    "en": "Reset display size & density",
    "es": "Restablecer tamaño y densidad",
-   "in": "Reset ukuran & kepadatan layar"
+   "in": "Reset ukuran & kepadatan layar",
+   "ja": "画面サイズと密度をリセット"
   },
   "desc": {
    "en": "wm size reset + wm density reset",
    "es": "wm size reset + wm density reset",
-   "in": "wm size reset + wm density reset"
+   "in": "wm size reset + wm density reset",
+   "ja": "wm size reset + wm density reset"
   },
   "apply": "wm density reset; wm size reset",
   "restore": null,
@@ -130,14 +144,16 @@
   "title": {
    "en": "Read refresh-rate keys",
    "es": "Leer claves de Hz",
-   "in": "Baca kunci refresh rate"
+   "in": "Baca kunci refresh rate",
+   "ja": "リフレッシュレートのキーを読み取る"
   },
   "desc": {
    "en": "min/peak/user/miui refresh rate values",
    "es": "valores min/peak/user/miui",
-   "in": "nilai min/peak/user/miui"
+   "in": "nilai min/peak/user/miui",
+   "ja": "min/peak/user/miuiのリフレッシュレート値"
   },
-  "apply": "echo min=$(settings get system min_refresh_rate) peak=$(settings get system peak_refresh_rate) user=$(settings get system user_refresh_rate) miui=$(settings get secure miui_refresh_rate) user_secure=$(settings get secure user_refresh_rate)",
+  "apply": "echo -n min=; settings get system min_refresh_rate; echo -n peak=; settings get system peak_refresh_rate; echo -n user=; settings get system user_refresh_rate; echo -n miui=; settings get secure miui_refresh_rate; echo -n user_secure=; settings get secure user_refresh_rate",
   "restore": null,
   "check": null,
   "kind": "read",
@@ -148,12 +164,14 @@
   "title": {
    "en": "Reset refresh-rate keys",
    "es": "Restablecer claves de Hz",
-   "in": "Reset kunci refresh rate"
+   "in": "Reset kunci refresh rate",
+   "ja": "リフレッシュレートのキーをリセット"
   },
   "desc": {
    "en": "Deletes min/peak refresh rate overrides",
    "es": "Borra min/peak refresh rate",
-   "in": "Hapus override min/peak refresh rate"
+   "in": "Hapus override min/peak refresh rate",
+   "ja": "min/peakリフレッシュレートの上書きを削除します"
   },
   "apply": "settings delete system min_refresh_rate; settings delete system peak_refresh_rate",
   "restore": null,
@@ -166,14 +184,16 @@
   "title": {
    "en": "Refresh-rate verification dump",
    "es": "Volcado de verificación de Hz",
-   "in": "Dump verifikasi refresh rate"
+   "in": "Dump verifikasi refresh rate",
+   "ja": "リフレッシュレート検証用ダンプ"
   },
   "desc": {
    "en": "dumpsys display + PowerKeeper game list",
    "es": "dumpsys display + lista de PowerKeeper",
-   "in": "dumpsys display + daftar game PowerKeeper"
+   "in": "dumpsys display + daftar game PowerKeeper",
+   "ja": "dumpsys display + PowerKeeperのゲーム一覧"
   },
-  "apply": "dumpsys display | grep -m 6 -E 'mActiveRenderFrameRate|mDisplayModeSpecs|mActiveModeId|renderFrameRate'; echo ---; dumpsys activity service com.miui.powerkeeper | grep -m 20 -E 'mPrivGames|fpsconfig|com.custom.game120hz'",
+  "apply": "dumpsys display | grep -m 6 -E 'mActiveRenderFrameRate|mDisplayModeSpecs|mActiveModeId|renderFrameRate'; echo ---; dumpsys activity service com.miui.powerkeeper | grep -m 20 -E 'mPrivGames|fpsconfig|com.custom.game120hz'; true",
   "restore": null,
   "check": null,
   "kind": "read",
@@ -184,12 +204,14 @@
   "title": {
    "en": "Thermal inspection",
    "es": "Inspección térmica",
-   "in": "Inspeksi termal"
+   "in": "Inspeksi termal",
+   "ja": "温度の調査"
   },
   "desc": {
    "en": "dumpsys thermalservice (CPU/GPU/skin)",
    "es": "dumpsys thermalservice (CPU/GPU/piel)",
-   "in": "dumpsys thermalservice (CPU/GPU/kulit)"
+   "in": "dumpsys thermalservice (CPU/GPU/kulit)",
+   "ja": "dumpsys thermalservice (CPU/GPU/表面)"
   },
   "apply": "dumpsys thermalservice | grep -m 40 -E 'Thermal Status|Temperature\\{'",
   "restore": null,
@@ -202,12 +224,14 @@
   "title": {
    "en": "Optimize all apps (bg-dexopt)",
    "es": "Optimizar todas las apps (bg-dexopt)",
-   "in": "Optimalkan semua aplikasi (bg-dexopt)"
+   "in": "Optimalkan semua aplikasi (bg-dexopt)",
+   "ja": "全アプリを最適化 (bg-dexopt)"
   },
   "desc": {
    "en": "Post-update smoothness fix; takes several minutes",
    "es": "Mejora la fluidez tras actualizar; tarda minutos",
-   "in": "Perbaikan kelancaran pasca-update; butuh beberapa menit"
+   "in": "Perbaikan kelancaran pasca-update; butuh beberapa menit",
+   "ja": "アップデート後のカクつきを改善します。数分かかります"
   },
   "apply": "cmd package bg-dexopt-job",
   "restore": null,
@@ -220,12 +244,14 @@
   "title": {
    "en": "Speed-profile compile a game",
    "es": "Compilar un juego (speed-profile)",
-   "in": "Kompilasi game (speed-profile)"
+   "in": "Kompilasi game (speed-profile)",
+   "ja": "ゲームをspeed-profileでコンパイル"
   },
   "desc": {
    "en": "cmd package compile -m speed-profile -f <package>",
    "es": "cmd package compile -m speed-profile -f <paquete>",
-   "in": "cmd package compile -m speed-profile -f <paket>"
+   "in": "cmd package compile -m speed-profile -f <paket>",
+   "ja": "cmd package compile -m speed-profile -f <package>"
   },
   "apply": "cmd package compile -m speed-profile -f {pkg}",
   "restore": null,
@@ -238,33 +264,17 @@
   "title": {
    "en": "Clear app caches",
    "es": "Borrar cachés de apps",
-   "in": "Hapus cache aplikasi"
+   "in": "Hapus cache aplikasi",
+   "ja": "アプリのキャッシュを削除"
   },
   "desc": {
    "en": "pm trim-caches; app data is kept",
    "es": "pm trim-caches; conserva los datos",
-   "in": "pm trim-caches; data aplikasi tetap"
+   "in": "pm trim-caches; data aplikasi tetap",
+   "ja": "pm trim-caches。アプリのデータは残ります"
   },
   "apply": "pm trim-caches 999999999999",
   "restore": null,
-  "check": null,
-  "kind": "tweak",
-  "danger": false
- },
- {
-  "key": "wss",
-  "title": {
-   "en": "Grant WRITE_SECURE_SETTINGS",
-   "es": "Conceder WRITE_SECURE_SETTINGS",
-   "in": "Beri WRITE_SECURE_SETTINGS"
-  },
-  "desc": {
-   "en": "Optional, for advanced diagnostics",
-   "es": "Opcional, para diagnósticos avanzados",
-   "in": "Opsional, untuk diagnostik lanjutan"
-  },
-  "apply": "pm grant com.custom.game120hz android.permission.WRITE_SECURE_SETTINGS",
-  "restore": "pm revoke com.custom.game120hz android.permission.WRITE_SECURE_SETTINGS",
   "check": null,
   "kind": "tweak",
   "danger": false
@@ -274,12 +284,14 @@
   "title": {
    "en": "Grant overlay permission",
    "es": "Conceder permiso de superposición",
-   "in": "Beri izin overlay"
+   "in": "Beri izin overlay",
+   "ja": "オーバーレイ権限を付与"
   },
   "desc": {
    "en": "SYSTEM_ALERT_WINDOW for the FPS overlay",
    "es": "SYSTEM_ALERT_WINDOW para la superposición",
-   "in": "SYSTEM_ALERT_WINDOW untuk overlay FPS"
+   "in": "SYSTEM_ALERT_WINDOW untuk overlay FPS",
+   "ja": "FPSオーバーレイ用のSYSTEM_ALERT_WINDOW"
   },
   "apply": "appops set com.custom.game120hz SYSTEM_ALERT_WINDOW allow",
   "restore": "appops set com.custom.game120hz SYSTEM_ALERT_WINDOW default",

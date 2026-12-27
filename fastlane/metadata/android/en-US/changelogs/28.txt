@@ -1,0 +1,4 @@
+- Experimental support for Pixel, Nothing, Motorola, Honor, Huawei, Tecno, Infinix, vivo and iQOO phones
+- New debloater page with search, filters and several apps at once
+- The debloater locks apps in use and only removes built-in apps that can be restored
+- The check never counts a request your phone refused
