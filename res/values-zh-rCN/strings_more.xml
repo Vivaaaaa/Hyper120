@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tag_120">最高 120</string>
+    <string name="tag_90">90 最高</string>
+    <string name="tag_60">60 最高</string>
+    <string name="tag_limited">可能锁在 60</string>
+    <string name="game_limited_note">此游戏会自行决定哪些机型可以超过 60 FPS。Hyper120 可以将屏幕设为 120 Hz，但无法突破游戏自身的帧率限制。</string>
+    <string name="tag_game">游戏</string>
+    <string name="about_section_plus">你的支持</string>
+    <string name="about_privacy">隐私政策</string>
+    <string name="overlay_title">性能悬浮窗</string>
+    <string name="overlay_show">显示悬浮窗</string>
+    <string name="overlay_show_sub">需要“显示在其他应用上层”权限</string>
+    <string name="overlay_perm">请允许 Hyper120“显示在其他应用上层”后返回</string>
+    <string name="overlay_style">样式</string>
+    <string name="overlay_channel">性能悬浮窗</string>
+    <string name="overlay_notif">性能悬浮窗运行中</string>
+    <string name="overlay_reset">重置位置</string>
+    <string name="overlay_reset_done">悬浮窗已恢复至左侧边缘</string>
+</resources>
